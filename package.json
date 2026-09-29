@@ -1,5 +1,5 @@
 {
-  "name": "alma-host",
+  "name": "alma-host-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {

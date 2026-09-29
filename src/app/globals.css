@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-sand: #e6dac8; /* fondo principal */
+  --color-cream: #f5efe6; /* superficies claras */
+  --color-taupe: #a08070; /* bloques y acentos */
+  --color-cocoa: #4a2f27; /* texto y botón principal */
+  --color-line: #c9b8a3; /* bordes finos */
+
+  --font-display: var(--font-italiana);
+  --font-sans: var(--font-montserrat);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans), sans-serif;
+  }
+}
