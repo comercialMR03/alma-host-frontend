@@ -1,4 +1,5 @@
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
+import Button from "@/components/common/Button";
 import LogoMark from "@/components/common/LogoMark";
 import { site, whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
@@ -34,15 +35,16 @@ export default function Footer() {
           {site.tagline}
         </p>
 
-        <a
+        <Button
           href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-3 rounded-full border border-cream/40 px-8 py-3.5 text-xs uppercase tracking-[0.25em] transition-colors duration-300 hover:bg-cream hover:text-cocoa"
+          external
+          variant="outline-light"
+          size="lg"
+          className="mt-10"
         >
           <FaWhatsapp className="text-base" aria-hidden />
           Reserva tu estadía
-        </a>
+        </Button>
       </div>
 
       {/* Información */}

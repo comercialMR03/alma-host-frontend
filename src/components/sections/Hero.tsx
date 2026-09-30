@@ -2,6 +2,7 @@ import Image from "next/image";
 import LogoMark from "@/components/common/LogoMark";
 import { whatsappLink } from "@/lib/site";
 import heroImage from "../../../public/images/hero/hero.webp";
+import Button from "@/components/common/Button";
 
 export default function Hero() {
   return (
@@ -41,20 +42,12 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row md:mt-12">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-cream px-10 py-4 text-xs font-medium uppercase tracking-[0.25em] text-cocoa transition hover:bg-sand"
-          >
+          <Button href={whatsappLink()} external variant="light" size="lg">
             Reservar por WhatsApp
-          </a>
-          <a
-            href="#habitaciones"
-            className="rounded-full border border-cream/70 px-10 py-4 text-xs uppercase tracking-[0.25em] transition hover:bg-cream/10"
-          >
+          </Button>
+          <Button href="#habitaciones" variant="outline-light" size="lg">
             Ver habitaciones
-          </a>
+          </Button>
         </div>
       </div>
 

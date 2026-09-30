@@ -5,6 +5,7 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
 import NavLinks from "@/components/layout/NavLinks";
+import Button from "@/components/common/Button";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -41,18 +42,14 @@ export default function Navbar() {
           linkClassName="text-xs uppercase tracking-[0.2em] transition-opacity hover:opacity-70"
         />
 
-        <a
+        <Button
           href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`hidden rounded-full px-7 py-3 text-xs uppercase tracking-[0.2em] transition-colors duration-500 md:inline-block ${
-            solid
-              ? "bg-cocoa text-cream hover:bg-taupe"
-              : "border border-cream/70 hover:bg-cream hover:text-cocoa"
-          }`}
+          external
+          variant={solid ? "primary" : "outline-light"}
+          className="hidden duration-500 md:inline-flex"
         >
           Reservar
-        </a>
+        </Button>
 
         <button
           type="button"
@@ -89,14 +86,15 @@ export default function Navbar() {
             onNavigate={() => setOpen(false)}
           />
           <div className="px-6 pb-6">
-            <a
+            <Button
               href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-full bg-cocoa py-4 text-center text-xs uppercase tracking-widest text-cream"
+              external
+              size="lg"
+              onClick={() => setOpen(false)}
+              className="w-full tracking-widest"
             >
               Reservar por WhatsApp
-            </a>
+            </Button>
           </div>
         </div>
       )}
