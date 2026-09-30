@@ -2,9 +2,13 @@ export const site = {
   name: "Alma Host",
   tagline: "Elegancia que se siente, comodidad que se vive",
   whatsapp: "51943969747",
+  phoneDisplay: "+51 943 969 747",
   instagram: "https://instagram.com/almahost.pe",
   facebook: "https://facebook.com/almahost.pe",
   address: "Calle Paita N° 146, Pucallpa",
+  addressNote: "Por el nuevo ingreso del hospital",
+  checkIn: "2:00 p. m.",
+  checkOut: "12:00 p. m.",
 };
 
 export function whatsappLink(

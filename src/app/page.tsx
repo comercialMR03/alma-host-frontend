@@ -1,4 +1,5 @@
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const sections = [
   { id: "habitaciones", title: "Habitaciones" },
@@ -38,6 +39,7 @@ export default function Home() {
           </section>
         ))}
       </main>
+      <Footer />
     </>
   );
 }
