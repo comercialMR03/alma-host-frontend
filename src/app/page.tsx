@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Hero from "@/components/sections/Hero";
 
 const sections = [
   { id: "habitaciones", title: "Habitaciones" },
@@ -14,19 +15,7 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <section
-          id="inicio"
-          className="flex min-h-[80vh] flex-col items-center justify-center gap-6 px-6 text-center"
-        >
-          <h1 className="font-display text-5xl uppercase tracking-[0.2em] md:text-7xl">
-            Alma
-          </h1>
-          <p className="text-xs uppercase tracking-[0.5em] text-taupe">Host</p>
-          <p className="max-w-md italic">
-            Elegancia que se siente, comodidad que se vive
-          </p>
-        </section>
-
+        <Hero />
         {sections.map((s) => (
           <section
             key={s.id}

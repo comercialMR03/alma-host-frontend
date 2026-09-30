@@ -1,14 +1,8 @@
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import LogoMark from "@/components/common/LogoMark";
 import { site, whatsappLink } from "@/lib/site";
-
-const links = [
-  { href: "#habitaciones", label: "Habitaciones" },
-  { href: "#areas", label: "Áreas comunes" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#corporativo", label: "Tarifas corporativas" },
-  { href: "#ubicacion", label: "Cómo llegar" },
-];
+import { navItems } from "@/data/navigation";
+import NavLinks from "@/components/layout/NavLinks";
 
 const socials = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
@@ -25,7 +19,11 @@ export default function Footer() {
     <footer className="bg-cocoa text-cream">
       {/* Bloque de marca + llamada a la acción */}
       <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pt-20 pb-16 text-center">
-        <a href="#inicio" aria-label="Volver al inicio" className="flex flex-col items-center">
+        <a
+          href="#inicio"
+          aria-label="Volver al inicio"
+          className="flex flex-col items-center"
+        >
           <LogoMark className="h-20 w-auto md:h-24" />
           <span className="mt-3 pl-[0.6em] text-[0.65rem] uppercase tracking-[0.6em]">
             Host
@@ -52,18 +50,11 @@ export default function Footer() {
         <div className="grid gap-12 border-t border-cream/10 py-14 text-center md:grid-cols-3 md:text-left">
           <div>
             <h3 className={headingClass}>Explora</h3>
-            <ul className="mt-6 space-y-3 text-sm">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-cream/80 transition-colors hover:text-cream"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavLinks
+              items={navItems}
+              className="mt-6 space-y-3 text-sm"
+              linkClassName="text-cream/80 transition-colors hover:text-cream"
+            />
           </div>
 
           <div>
@@ -117,7 +108,7 @@ export default function Footer() {
                   aria-label={`${label} de ${site.name}`}
                   className="block text-cream/60 transition-colors duration-300 hover:text-cream"
                 >
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon className="h-4.5 w-4.5" />
                 </a>
               </li>
             ))}

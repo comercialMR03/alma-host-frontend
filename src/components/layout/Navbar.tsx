@@ -1,67 +1,65 @@
 "use client";
 
 import { useState } from "react";
+import { useScrolled } from "@/hooks/useScrolled";
 import { whatsappLink } from "@/lib/site";
-
-const links = [
-  { href: "#habitaciones", label: "Habitaciones" },
-  { href: "#areas", label: "Áreas" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#corporativo", label: "Corporativo" },
-  { href: "#ubicacion", label: "Ubicación" },
-];
+import { navItems } from "@/data/navigation";
+import NavLinks from "@/components/layout/NavLinks";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const scrolled = useScrolled();
+
+  const solid = scrolled || open;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-cream/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        {/* Logo en texto (luego lo cambiamos por el SVG) */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
+        solid
+          ? "border-line/60 bg-cream/90 text-cocoa backdrop-blur"
+          : "border-cream/15 bg-transparent text-cream"
+      }`}
+    >
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <a
           href="#inicio"
           onClick={() => setOpen(false)}
           className="flex flex-col items-center leading-none"
         >
-          <span className="font-display text-2xl uppercase tracking-[0.25em]">
+          <span className="pl-[0.25em] font-display text-2xl uppercase tracking-[0.25em]">
             Alma
           </span>
-          <span className="mt-1 text-[0.6rem] uppercase tracking-[0.6em] text-taupe">
+          <span className="mt-1 pl-[0.6em] text-[0.55rem] uppercase tracking-[0.6em]">
             Host
           </span>
         </a>
 
-        {/* Enlaces: solo en pantallas medianas y grandes */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-xs uppercase tracking-widest transition hover:text-taupe"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Escritorio */}
+        <NavLinks
+          items={navItems}
+          className="hidden items-center gap-10 md:flex"
+          linkClassName="text-xs uppercase tracking-[0.2em] transition-opacity hover:opacity-70"
+        />
 
-        {/* Botón de reserva: solo en pantallas medianas y grandes */}
         <a
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full bg-cocoa px-6 py-2.5 text-xs uppercase tracking-widest text-cream transition hover:bg-taupe md:inline-block"
+          className={`hidden rounded-full px-7 py-3 text-xs uppercase tracking-[0.2em] transition-colors duration-500 md:inline-block ${
+            solid
+              ? "bg-cocoa text-cream hover:bg-taupe"
+              : "border border-cream/70 hover:bg-cream hover:text-cocoa"
+          }`}
         >
           Reservar
         </a>
 
-        {/* Botón hamburguesa: solo en celular */}
         <button
           type="button"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
-          className="md:hidden"
+          className="flex h-11 w-11 items-center justify-center md:hidden"
         >
           <svg
             width="26"
@@ -81,28 +79,21 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Menú desplegable en celular */}
       {open && (
-        <div className="border-t border-line/60 bg-cream md:hidden">
-          <ul className="flex flex-col px-6 py-4">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-sm uppercase tracking-widest"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="px-6 pb-5">
+        <div className="border-t border-line/60 bg-cream text-cocoa md:hidden">
+          {/* Celular, dentro del desplegable */}
+          <NavLinks
+            items={navItems}
+            className="flex flex-col px-6 py-4"
+            linkClassName="block py-3 text-sm uppercase tracking-widest"
+            onNavigate={() => setOpen(false)}
+          />
+          <div className="px-6 pb-6">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded-full bg-cocoa py-3 text-center text-xs uppercase tracking-widest text-cream"
+              className="block rounded-full bg-cocoa py-4 text-center text-xs uppercase tracking-widest text-cream"
             >
               Reservar por WhatsApp
             </a>
