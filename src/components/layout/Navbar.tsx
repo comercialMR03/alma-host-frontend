@@ -5,7 +5,7 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
 import NavLinks from "@/components/layout/NavLinks";
-import Button from "@/components/common/Button";
+import Button from "@/components/ui/Button";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

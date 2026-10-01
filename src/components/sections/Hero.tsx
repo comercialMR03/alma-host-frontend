@@ -3,7 +3,7 @@ import heroDesktop from "../../../public/images/hero/hero.webp";
 import heroMobile from "../../../public/images/hero/hero-mobile.webp";
 import LogoMark from "@/components/common/LogoMark";
 import { whatsappLink } from "@/lib/site";
-import Button from "@/components/common/Button";
+import Button from "@/components/ui/Button";
 
 export default function Hero() {
   // Opciones que comparten las dos fotos

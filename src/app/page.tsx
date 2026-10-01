@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
+import Propuesta from "@/components/sections/Propuesta";
 
 const sections = [
   { id: "habitaciones", title: "Habitaciones" },
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Propuesta />
         {sections.map((s) => (
           <section
             key={s.id}

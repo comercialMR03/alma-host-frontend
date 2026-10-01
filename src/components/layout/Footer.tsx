@@ -1,5 +1,5 @@
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import Button from "@/components/common/Button";
+import Button from "@/components/ui/Button";
 import LogoMark from "@/components/common/LogoMark";
 import { site, whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
