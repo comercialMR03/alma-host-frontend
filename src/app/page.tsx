@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import Propuesta from "@/components/sections/Propuesta";
 import Beneficios from "@/components/sections/Beneficios";
+import Areas from "@/components/sections/Areas";
 import Habitaciones from "@/components/sections/Habitaciones";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Propuesta />
         <Beneficios />
         <Habitaciones />
+        <Areas />
       </main>
       <Footer />
     </>
