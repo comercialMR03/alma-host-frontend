@@ -1,9 +1,14 @@
 import type { Room } from "@/types/room";
+import deluxe from "../../public/images/habitaciones/deluxe.webp";
+import deluxePremium from "../../public/images/habitaciones/deluxe-premium.webp";
+import suitePremium from "../../public/images/habitaciones/suite-premium.webp";
+import apartamentoFamiliar from "../../public/images/habitaciones/apartamento-familiar.webp";
 
 export const rooms: Room[] = [
   {
     slug: "deluxe",
     name: "Habitación Deluxe",
+
     standardPrice: 180,
     corporatePrice: 160,
     amenities: [
@@ -20,7 +25,9 @@ export const rooms: Room[] = [
       "Plancha",
       "Secadora de cabello",
     ],
-    images: [],
+    tag: "Ideal ejecutivos",
+    highlights: ["Cama King", "Escritorio", "Minibar", "TV", "Plancha"],
+    images: [deluxe],
   },
   {
     slug: "deluxe-premium",
@@ -44,7 +51,9 @@ export const rooms: Room[] = [
       "Sillas altas / Bancos para kitchenette",
       "Sillón",
     ],
-    images: [],
+    tag: "Con cocina",
+    highlights: ["Cama King", "Cocina empotrada", "Sillón", "Minibar"],
+    images: [deluxePremium],
   },
   {
     slug: "suite-premium",
@@ -76,7 +85,15 @@ export const rooms: Room[] = [
       "Increíble vista",
       "Utensilios básicos para la cocina",
     ],
-    images: [],
+    tag: "Con terraza",
+    highlights: [
+      "Cama King",
+      "Kitchenette completa",
+      "Microondas",
+      "Terraza",
+      "Increíble vista",
+    ],
+    images: [suitePremium],
   },
   {
     slug: "apartamento-familiar",
@@ -107,6 +124,14 @@ export const rooms: Room[] = [
       "Juego de muebles",
       "Aspiradora",
     ],
-    images: [],
+    tag: "2 habitaciones",
+    highlights: [
+      "King + Queen",
+      "2 baños",
+      "Sala comedor",
+      "Cocina",
+      "Lava-seca",
+    ],
+    images: [apartamentoFamiliar],
   },
 ];
