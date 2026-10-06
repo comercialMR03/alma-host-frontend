@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
 import { cn } from "@/lib/utils";
+import Reveal from "@/components/ui/Reveal";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -18,7 +19,7 @@ export default function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div
+    <Reveal
       className={cn(
         "flex flex-col gap-5",
         align === "center" && "mx-auto max-w-2xl items-center text-center",
@@ -28,6 +29,6 @@ export default function SectionHeading({
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Heading>{title}</Heading>
       {description && <Text className="max-w-xl">{description}</Text>}
-    </div>
+    </Reveal>
   );
 }

@@ -5,6 +5,7 @@ import LogoMark from "@/components/common/LogoMark";
 import { whatsappLink } from "@/lib/site";
 import Button from "@/components/ui/Button";
 import { sections, sectionHref } from "@/lib/routes";
+import Reveal from "@/components/ui/Reveal";
 
 export default function Hero() {
   // Opciones que comparten las dos fotos
@@ -41,23 +42,32 @@ export default function Hero() {
 
       {/* Contenido */}
       <div className="relative z-10 flex w-full flex-col items-center px-6 text-center md:w-auto">
-        <LogoMark className="h-24 w-auto md:h-36" />
-        <span className="mt-3 pl-[0.7em] text-[0.65rem] uppercase tracking-[0.7em] md:text-xs">
-          Host
-        </span>
+        <Reveal className="flex flex-col items-center">
+          <LogoMark className="h-24 w-auto md:h-36" />
+          <span className="mt-3 pl-[0.7em] text-[0.65rem] uppercase tracking-[0.7em] md:text-xs">
+            Host
+          </span>
+        </Reveal>
 
-        <h1 className="mt-10 font-display text-4xl uppercase leading-tight tracking-wide md:mt-14 md:text-6xl">
-          Vive una experiencia
-          <br />
-          exclusiva
-        </h1>
+        <Reveal delay={0.15} className="mt-10 md:mt-14">
+          <h1 className="font-display text-4xl uppercase leading-tight tracking-wide md:text-6xl">
+            Vive una experiencia
+            <br />
+            exclusiva
+          </h1>
+        </Reveal>
 
-        <p className="mt-5 text-xs font-light uppercase italic leading-relaxed tracking-[0.25em] md:text-sm">
-          Elegancia que se siente,
-          <br className="md:hidden" /> comodidad que se vive
-        </p>
+        <Reveal delay={0.3} className="mt-5">
+          <p className="text-xs font-light uppercase italic leading-relaxed tracking-[0.25em] md:text-sm">
+            Elegancia que se siente,
+            <br className="md:hidden" /> comodidad que se vive
+          </p>
+        </Reveal>
 
-        <div className="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row md:mt-12">
+        <Reveal
+          delay={0.45}
+          className="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row md:mt-12"
+        >
           <Button href={whatsappLink()} external variant="light" size="lg">
             Reservar por WhatsApp
           </Button>
@@ -69,7 +79,7 @@ export default function Hero() {
           >
             Ver habitaciones
           </Button>
-        </div>
+        </Reveal>
       </div>
 
       {/* Ubicación abajo */}

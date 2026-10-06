@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/ui/Reveal";
 import { Heading, Text } from "@/components/ui/Typography";
 import { areas } from "@/data/areas";
 import { sections } from "@/lib/routes";
@@ -21,28 +22,30 @@ export default function Areas() {
         </Text>
 
         <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:mx-auto md:mt-0 md:max-w-4xl md:gap-x-10 md:gap-y-14">
-          {areas.map((area) => (
+          {areas.map((area, index) => (
             <li key={area.slug} className="group even:mt-10 md:even:mt-24">
-              <figure>
-                <div className="relative aspect-3/4 overflow-hidden md:aspect-4/5">
-                  <Image
-                    src={area.image}
-                    alt={area.alt}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 35vw, 45vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <figcaption className="mt-3 md:mt-5">
-                  <Heading as="h3" size="md" className="text-xl">
-                    {area.name}
-                  </Heading>
-                  <Text size="sm" className="mt-1 hidden md:block">
-                    {area.description}
-                  </Text>
-                </figcaption>
-              </figure>
+              <Reveal delay={index * 0.1}>
+                <figure>
+                  <div className="relative aspect-3/4 overflow-hidden md:aspect-4/5">
+                    <Image
+                      src={area.image}
+                      alt={area.alt}
+                      fill
+                      placeholder="blur"
+                      sizes="(min-width: 768px) 35vw, 45vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="mt-3 md:mt-5">
+                    <Heading as="h3" size="md" className="text-xl">
+                      {area.name}
+                    </Heading>
+                    <Text size="sm" className="mt-1 hidden md:block">
+                      {area.description}
+                    </Text>
+                  </figcaption>
+                </figure>
+              </Reveal>
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import "./globals.css";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MotionProvider from "@/components/common/MotionProvider";
 
 const italiana = Italiana({
   variable: "--font-italiana",
@@ -31,10 +32,12 @@ export default function RootLayout({
       <body
         className={`${italiana.variable} ${montserrat.variable} antialiased`}
       >
-        <Navbar />
-        {children}
-        <Footer />
-        <WhatsAppFloat />
+        <MotionProvider>
+          <Navbar />
+          {children}
+          <Footer />
+          <WhatsAppFloat />
+        </MotionProvider>
       </body>
     </html>
   );
