@@ -68,7 +68,7 @@ export default function RoomCarousel({ rooms }: RoomCarouselProps) {
       </ul>
 
       {/* Puntitos: solo en celular */}
-      <div className="mt-6 flex justify-center gap-2 md:hidden">
+      <div className="mt-6 flex justify-center gap-1 md:hidden">
         {rooms.map((room, index) => (
           <button
             key={room.slug}
@@ -76,11 +76,15 @@ export default function RoomCarousel({ rooms }: RoomCarouselProps) {
             onClick={() => goTo(index)}
             aria-label={`Ver ${room.name}`}
             aria-current={active === index}
-            className={cn(
-              "h-2 rounded-full transition-all duration-300",
-              active === index ? "w-6 bg-cocoa" : "w-2 bg-line",
-            )}
-          />
+            className="flex h-6 min-w-6 cursor-pointer items-center justify-center"
+          >
+            <span
+              className={cn(
+                "block h-2 rounded-full transition-all duration-300",
+                active === index ? "w-6 bg-cocoa" : "w-2 bg-line",
+              )}
+            />
+          </button>
         ))}
       </div>
       <RoomModal room={selected} onClose={() => setSelected(null)} />

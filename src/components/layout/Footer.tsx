@@ -74,7 +74,7 @@ export default function Footer() {
                 </a>
               </p>
               <p>{site.address}</p>
-              <p className="text-xs italic text-cream/50">{site.addressNote}</p>
+              <p className="text-xs italic text-cream/70">{site.addressNote}</p>
             </address>
           </div>
 
@@ -97,7 +97,7 @@ export default function Footer() {
       {/* Barra inferior */}
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-6xl flex-col-reverse items-center gap-6 px-6 py-8 md:flex-row md:justify-between">
-          <p className="text-xs tracking-wide text-cream/50">
+          <p className="text-xs tracking-wide text-cream/70">
             © {year} {site.name} · Pucallpa, Perú ·{" "}
             <Link
               href={routes.politicas}
