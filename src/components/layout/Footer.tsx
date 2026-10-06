@@ -98,7 +98,13 @@ export default function Footer() {
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-6xl flex-col-reverse items-center gap-6 px-6 py-8 md:flex-row md:justify-between">
           <p className="text-xs tracking-wide text-cream/50">
-            © {year} {site.name} · Pucallpa, Perú
+            © {year} {site.name} · Pucallpa, Perú ·{" "}
+            <Link
+              href={routes.politicas}
+              className="underline-offset-4 hover:underline"
+            >
+              Políticas
+            </Link>
           </p>
 
           <ul className="flex items-center gap-7">
