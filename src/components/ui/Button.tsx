@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "light" | "outline-light" | "outline";
@@ -44,17 +45,25 @@ export default function Button({
 }: ButtonProps) {
   const classes = cn(base, variants[variant], sizes[size], className);
 
-  if (href) {
+  if (href && external) {
     return (
       <a
         href={href}
         onClick={onClick}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener noreferrer" : undefined}
+        target="_blank"
+        rel="noopener noreferrer"
         className={classes}
       >
         {children}
       </a>
+    );
+  }
+
+  if (href) {
+    return (
+      <Link href={href} onClick={onClick} className={classes}>
+        {children}
+      </Link>
     );
   }
 
