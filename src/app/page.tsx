@@ -7,6 +7,7 @@ import Areas from "@/components/sections/Areas";
 import Habitaciones from "@/components/sections/Habitaciones";
 import Servicios from "@/components/sections/Servicios";
 import Corporativo from "@/components/sections/Corporativo";
+import Ubicacion from "@/components/sections/Ubicacion";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Areas />
         <Servicios />
         <Corporativo />
+        <Ubicacion />
       </main>
       <Footer />
     </>

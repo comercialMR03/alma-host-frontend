@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "light" | "outline-light";
+type Variant = "primary" | "light" | "outline-light" | "outline";
 type Size = "md" | "lg";
 
 const base =
@@ -12,6 +12,8 @@ const variants: Record<Variant, string> = {
   light: "bg-cream text-cocoa font-medium hover:bg-sand",
   "outline-light":
     "border border-cream/70 font-medium text-cream hover:bg-cream hover:text-cocoa",
+  outline:
+    "border border-cocoa/60 font-medium text-cocoa hover:bg-cocoa hover:text-cream",
 };
 
 const sizes: Record<Size, string> = {

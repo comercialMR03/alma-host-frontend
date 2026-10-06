@@ -9,7 +9,12 @@ export const site = {
   addressNote: "Por el nuevo ingreso del hospital",
   checkIn: "2:00 p. m.",
   checkOut: "12:00 p. m.",
+  mapsQuery: "Alma Host, Calle Paita 146, Pucallpa, Perú",
 };
+
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
+
+export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 
 export function whatsappLink(
   message = "Hola, quisiera recibir información sobre las habitaciones y tarifas para realizar una reserva en Alma Host.",
