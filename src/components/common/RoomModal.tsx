@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Room } from "@/types/room";
 import Button from "@/components/ui/Button";
 import { Eyebrow, Heading } from "@/components/ui/Typography";
+import AmenityList from "@/components/common/AmenityList";
 import RoomGallery from "@/components/common/RoomGallery";
 import RoomPrice from "@/components/common/RoomPrice";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
@@ -58,14 +59,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
               {room.name}
             </Heading>
 
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-light">
-              {room.amenities.map((amenity) => (
-                <li key={amenity} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-taupe" aria-hidden />
-                  {amenity}
-                </li>
-              ))}
-            </ul>
+            <AmenityList key={room.slug} amenities={room.amenities} />
 
             <div className="mt-auto flex flex-col gap-5 border-t border-line pt-5">
               <RoomPrice

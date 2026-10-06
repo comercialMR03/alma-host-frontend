@@ -61,7 +61,7 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
       </div>
 
       {total > 1 && (
-        <ul className="flex gap-2 overflow-x-auto px-3 pb-1 md:px-0 scrollbar-width:none">
+        <ul className="flex gap-2 overflow-x-auto px-3 pb-1 md:px-0 scrollbar-none">
           {images.map((image, i) => (
             <li key={i} className="shrink-0">
               <button
