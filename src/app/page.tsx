@@ -5,6 +5,7 @@ import Propuesta from "@/components/sections/Propuesta";
 import Beneficios from "@/components/sections/Beneficios";
 import Areas from "@/components/sections/Areas";
 import Habitaciones from "@/components/sections/Habitaciones";
+import Servicios from "@/components/sections/Servicios";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <Beneficios />
         <Habitaciones />
         <Areas />
+        <Servicios />
       </main>
       <Footer />
     </>
