@@ -1,6 +1,7 @@
 import Image from "next/image";
 import SectionHeading from "@/components/common/SectionHeading";
 import propuestaImage from "../../../public/images/propuesta/propuesta.webp";
+import { sections } from "@/lib/routes";
 
 const profiles = [
   { title: "Equipos", subtitle: "comerciales" },
@@ -10,7 +11,7 @@ const profiles = [
 
 export default function Propuesta() {
   return (
-    <section id="propuesta" className="scroll-mt-20 bg-sand">
+    <section id={sections.propuesta} className="scroll-mt-20 bg-sand">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_420px] md:gap-x-20 md:gap-y-12 md:py-32">
         {/* 1. Encabezado */}
         <SectionHeading

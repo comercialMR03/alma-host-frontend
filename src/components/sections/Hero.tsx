@@ -4,6 +4,7 @@ import heroMobile from "../../../public/images/hero/hero-mobile.webp";
 import LogoMark from "@/components/common/LogoMark";
 import { whatsappLink } from "@/lib/site";
 import Button from "@/components/ui/Button";
+import { sections, sectionHref } from "@/lib/routes";
 
 export default function Hero() {
   // Opciones que comparten las dos fotos
@@ -22,7 +23,7 @@ export default function Hero() {
 
   return (
     <section
-      id="inicio"
+      id={sections.inicio}
       className="relative flex h-svh min-h-160 items-end justify-center overflow-hidden pb-16 text-cream md:items-center md:pb-0"
     >
       {/* Foto de fondo */}
@@ -61,7 +62,7 @@ export default function Hero() {
             Reservar por WhatsApp
           </Button>
           <Button
-            href="#habitaciones"
+            href={sectionHref(sections.habitaciones)}
             variant="outline-light"
             size="lg"
             className="hidden sm:inline-flex"

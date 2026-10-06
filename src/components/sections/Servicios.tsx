@@ -1,10 +1,11 @@
 import SectionHeading from "@/components/common/SectionHeading";
 import { services } from "@/data/services";
+import { sections } from "@/lib/routes";
 
 export default function Servicios() {
   return (
     <section
-      id="servicios"
+      id={sections.servicios}
       className="scroll-mt-20 bg-cocoa px-6 pt-16 text-cream md:pt-24"
     >
       {/* El arco */}

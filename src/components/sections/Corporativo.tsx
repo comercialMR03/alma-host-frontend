@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import { rooms } from "@/data/rooms";
 import { formatPrice } from "@/lib/format";
 import { whatsappLink } from "@/lib/site";
+import { sections } from "@/lib/routes";
 
 const requirements = [
   "Razón social",
@@ -16,7 +17,7 @@ const corporateMessage =
 
 export default function Corporativo() {
   return (
-    <section id="corporativo" className="scroll-mt-20 bg-sand">
+    <section id={sections.corporativo} className="scroll-mt-20 bg-sand">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[2fr_3fr] md:gap-x-16 md:gap-y-10 md:py-28">
         {/* 1. Encabezado */}
         <SectionHeading

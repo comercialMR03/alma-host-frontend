@@ -1,10 +1,14 @@
 import SectionHeading from "@/components/common/SectionHeading";
 import RoomCarousel from "@/components/common/RoomCarousel";
 import { rooms } from "@/data/rooms";
+import { sections } from "@/lib/routes";
 
 export default function Habitaciones() {
   return (
-    <section id="habitaciones" className="scroll-mt-20 bg-sand py-20 md:py-28">
+    <section
+      id={sections.habitaciones}
+      className="scroll-mt-20 bg-sand py-20 md:py-28"
+    >
       <SectionHeading
         align="center"
         eyebrow="Habitaciones"

@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useScrolled } from "@/hooks/useScrolled";
 import { whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
 import NavLinks from "@/components/layout/NavLinks";
 import Button from "@/components/ui/Button";
+import { routes } from "@/lib/routes";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const scrolled = useScrolled();
 
-  const solid = scrolled || open;
+  const isHome = usePathname() === "/";
+
+  const solid = scrolled || open || !isHome;
 
   return (
     <header
@@ -22,8 +27,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <a
-          href="#inicio"
+        <Link
+          href={routes.home}
           onClick={() => setOpen(false)}
           className="flex flex-col items-center leading-none"
         >
@@ -33,7 +38,7 @@ export default function Navbar() {
           <span className="mt-1 pl-[0.6em] text-[0.55rem] uppercase tracking-[0.6em]">
             Host
           </span>
-        </a>
+        </Link>
 
         {/* Escritorio */}
         <NavLinks

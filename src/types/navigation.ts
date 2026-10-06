@@ -1,4 +1,4 @@
 export interface NavItem {
-  href: `#${string}`;
+  href: `/#${string}`;
   label: string;
 }

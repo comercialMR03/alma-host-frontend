@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import LogoMark from "@/components/common/LogoMark";
 import { site, whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
 import NavLinks from "@/components/layout/NavLinks";
+import { routes } from "@/lib/routes";
 
 const socials = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
@@ -20,8 +22,8 @@ export default function Footer() {
     <footer className="bg-cocoa text-cream">
       {/* Bloque de marca + llamada a la acción */}
       <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pt-20 pb-16 text-center">
-        <a
-          href="#inicio"
+        <Link
+          href={routes.home}
           aria-label="Volver al inicio"
           className="flex flex-col items-center"
         >
@@ -29,7 +31,7 @@ export default function Footer() {
           <span className="mt-3 pl-[0.6em] text-[0.65rem] uppercase tracking-[0.6em]">
             Host
           </span>
-        </a>
+        </Link>
 
         <p className="mt-8 font-display text-2xl leading-snug md:text-3xl">
           {site.tagline}

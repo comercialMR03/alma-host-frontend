@@ -3,11 +3,12 @@ import SectionHeading from "@/components/common/SectionHeading";
 import Button from "@/components/ui/Button";
 import { mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
 import fachada from "../../../public/images/ubicacion/fachada.webp";
+import { sections } from "@/lib/routes";
 
 export default function Ubicacion() {
   return (
     <section
-      id="ubicacion"
+      id={sections.ubicacion}
       className="scroll-mt-20 bg-cream md:grid md:grid-cols-[2fr_3fr]"
     >
       {/* Foto de la fachada */}

@@ -1,9 +1,10 @@
 import { Heading, Text } from "@/components/ui/Typography";
 import { reasons } from "@/data/reasons";
+import { sections } from "@/lib/routes";
 
 export default function Beneficios() {
   return (
-    <section id="beneficios" className="scroll-mt-20 bg-cream">
+    <section id={sections.beneficios} className="scroll-mt-20 bg-cream">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         {/* Encabezado: título y frase en la misma línea */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

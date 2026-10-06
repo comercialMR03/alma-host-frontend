@@ -1,9 +1,10 @@
 import type { NavItem } from "@/types/navigation";
+import { sections, sectionHref } from "@/lib/routes";
 
 export const navItems: NavItem[] = [
-  { href: "#habitaciones", label: "Habitaciones" },
-  { href: "#areas", label: "Áreas" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#corporativo", label: "Corporativo" },
-  { href: "#ubicacion", label: "Ubicación" },
+  { href: sectionHref(sections.habitaciones), label: "Habitaciones" },
+  { href: sectionHref(sections.areas), label: "Áreas" },
+  { href: sectionHref(sections.servicios), label: "Servicios" },
+  { href: sectionHref(sections.corporativo), label: "Corporativo" },
+  { href: sectionHref(sections.ubicacion), label: "Ubicación" },
 ];

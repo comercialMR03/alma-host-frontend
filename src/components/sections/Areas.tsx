@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { Heading, Text } from "@/components/ui/Typography";
 import { areas } from "@/data/areas";
+import { sections } from "@/lib/routes";
 
 export default function Areas() {
   return (
-    <section id="areas" className="scroll-mt-20 bg-cream md:flex">
+    <section id={sections.areas} className="scroll-mt-20 bg-cream md:flex">
       {/* Franja con el título: horizontal en celular, vertical en computadora */}
       <div className="flex items-center justify-center bg-taupe px-6 py-8 text-cream md:w-40 md:shrink-0 md:py-0">
         <Heading className="whitespace-nowrap uppercase tracking-[0.08em] md:rotate-180 md:text-7xl md:[writing-mode:vertical-rl]">
