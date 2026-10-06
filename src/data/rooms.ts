@@ -4,13 +4,11 @@ import deluxe1 from "../../public/images/habitaciones/deluxe/01.webp";
 import deluxe2 from "../../public/images/habitaciones/deluxe/02.webp";
 import deluxe3 from "../../public/images/habitaciones/deluxe/03.webp";
 import deluxe4 from "../../public/images/habitaciones/deluxe/04.webp";
-import deluxe5 from "../../public/images/habitaciones/deluxe/05.webp";
 
 import deluxePremium1 from "../../public/images/habitaciones/deluxe-premium/01.webp";
 import deluxePremium2 from "../../public/images/habitaciones/deluxe-premium/02.webp";
 import deluxePremium3 from "../../public/images/habitaciones/deluxe-premium/03.webp";
 import deluxePremium4 from "../../public/images/habitaciones/deluxe-premium/04.webp";
-import deluxePremium5 from "../../public/images/habitaciones/deluxe-premium/05.webp";
 
 import suitePremium1 from "../../public/images/habitaciones/suite-premium/01.webp";
 import suitePremium2 from "../../public/images/habitaciones/suite-premium/02.webp";
@@ -21,7 +19,6 @@ import apartamentoFamiliar1 from "../../public/images/habitaciones/apartamento-f
 import apartamentoFamiliar2 from "../../public/images/habitaciones/apartamento-familiar/02.webp";
 import apartamentoFamiliar3 from "../../public/images/habitaciones/apartamento-familiar/03.webp";
 import apartamentoFamiliar4 from "../../public/images/habitaciones/apartamento-familiar/04.webp";
-import apartamentoFamiliar5 from "../../public/images/habitaciones/apartamento-familiar/05.webp";
 
 export const rooms: Room[] = [
   {
@@ -46,7 +43,7 @@ export const rooms: Room[] = [
     ],
     tag: "Ideal ejecutivos",
     highlights: ["Cama King", "Escritorio", "Minibar", "TV", "Plancha"],
-    images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe5],
+    images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe2, deluxe3],
   },
   {
     slug: "deluxe-premium",
@@ -72,13 +69,7 @@ export const rooms: Room[] = [
     ],
     tag: "Con cocina",
     highlights: ["Cama King", "Cocina empotrada", "Sillón", "Minibar"],
-    images: [
-      deluxePremium1,
-      deluxePremium2,
-      deluxePremium3,
-      deluxePremium4,
-      deluxePremium5,
-    ],
+    images: [deluxePremium1, deluxePremium2, deluxePremium3, deluxePremium4],
   },
   {
     slug: "suite-premium",
@@ -160,7 +151,6 @@ export const rooms: Room[] = [
       apartamentoFamiliar2,
       apartamentoFamiliar3,
       apartamentoFamiliar4,
-      apartamentoFamiliar5,
     ],
   },
 ];

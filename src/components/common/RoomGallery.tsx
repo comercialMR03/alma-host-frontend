@@ -61,16 +61,16 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
       </div>
 
       {total > 1 && (
-        <ul className="flex gap-2 overflow-x-auto px-3 pb-1 md:px-0 scrollbar-none">
+        <ul className="flex gap-2 px-3 pb-1 md:px-0">
           {images.map((image, i) => (
-            <li key={i} className="shrink-0">
+            <li key={i} className="flex-1">
               <button
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`Ver foto ${i + 1}`}
                 aria-current={i === index}
                 className={cn(
-                  "relative block h-14 w-20 cursor-pointer overflow-hidden transition-opacity",
+                  "relative block aspect-4/3 w-full cursor-pointer overflow-hidden transition-opacity",
                   i === index
                     ? "opacity-100 ring-2 ring-cocoa"
                     : "opacity-60 hover:opacity-100",
