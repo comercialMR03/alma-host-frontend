@@ -1,8 +1,27 @@
 import type { Room } from "@/types/room";
-import deluxe from "../../public/images/habitaciones/deluxe.webp";
-import deluxePremium from "../../public/images/habitaciones/deluxe-premium.webp";
-import suitePremium from "../../public/images/habitaciones/suite-premium.webp";
-import apartamentoFamiliar from "../../public/images/habitaciones/apartamento-familiar.webp";
+
+import deluxe1 from "../../public/images/habitaciones/deluxe/01.webp";
+import deluxe2 from "../../public/images/habitaciones/deluxe/02.webp";
+import deluxe3 from "../../public/images/habitaciones/deluxe/03.webp";
+import deluxe4 from "../../public/images/habitaciones/deluxe/04.webp";
+import deluxe5 from "../../public/images/habitaciones/deluxe/05.webp";
+
+import deluxePremium1 from "../../public/images/habitaciones/deluxe-premium/01.webp";
+import deluxePremium2 from "../../public/images/habitaciones/deluxe-premium/02.webp";
+import deluxePremium3 from "../../public/images/habitaciones/deluxe-premium/03.webp";
+import deluxePremium4 from "../../public/images/habitaciones/deluxe-premium/04.webp";
+import deluxePremium5 from "../../public/images/habitaciones/deluxe-premium/05.webp";
+
+import suitePremium1 from "../../public/images/habitaciones/suite-premium/01.webp";
+import suitePremium2 from "../../public/images/habitaciones/suite-premium/02.webp";
+import suitePremium3 from "../../public/images/habitaciones/suite-premium/03.webp";
+import suitePremium4 from "../../public/images/habitaciones/suite-premium/04.webp";
+
+import apartamentoFamiliar1 from "../../public/images/habitaciones/apartamento-familiar/01.webp";
+import apartamentoFamiliar2 from "../../public/images/habitaciones/apartamento-familiar/02.webp";
+import apartamentoFamiliar3 from "../../public/images/habitaciones/apartamento-familiar/03.webp";
+import apartamentoFamiliar4 from "../../public/images/habitaciones/apartamento-familiar/04.webp";
+import apartamentoFamiliar5 from "../../public/images/habitaciones/apartamento-familiar/05.webp";
 
 export const rooms: Room[] = [
   {
@@ -27,7 +46,7 @@ export const rooms: Room[] = [
     ],
     tag: "Ideal ejecutivos",
     highlights: ["Cama King", "Escritorio", "Minibar", "TV", "Plancha"],
-    images: [deluxe],
+    images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe5],
   },
   {
     slug: "deluxe-premium",
@@ -53,7 +72,13 @@ export const rooms: Room[] = [
     ],
     tag: "Con cocina",
     highlights: ["Cama King", "Cocina empotrada", "Sillón", "Minibar"],
-    images: [deluxePremium],
+    images: [
+      deluxePremium1,
+      deluxePremium2,
+      deluxePremium3,
+      deluxePremium4,
+      deluxePremium5,
+    ],
   },
   {
     slug: "suite-premium",
@@ -93,7 +118,7 @@ export const rooms: Room[] = [
       "Terraza",
       "Increíble vista",
     ],
-    images: [suitePremium],
+    images: [suitePremium1, suitePremium2, suitePremium3, suitePremium4],
   },
   {
     slug: "apartamento-familiar",
@@ -132,6 +157,12 @@ export const rooms: Room[] = [
       "Cocina",
       "Lava-seca",
     ],
-    images: [apartamentoFamiliar],
+    images: [
+      apartamentoFamiliar1,
+      apartamentoFamiliar2,
+      apartamentoFamiliar3,
+      apartamentoFamiliar4,
+      apartamentoFamiliar5,
+    ],
   },
 ];

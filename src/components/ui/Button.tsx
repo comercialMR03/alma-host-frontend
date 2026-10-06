@@ -5,7 +5,7 @@ type Variant = "primary" | "light" | "outline-light" | "outline";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-3 rounded-full uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+  "inline-flex cursor-pointer items-center justify-center gap-3 rounded-full uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 const variants: Record<Variant, string> = {
   primary: "bg-cocoa text-cream hover:bg-taupe",

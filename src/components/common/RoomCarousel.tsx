@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { Room } from "@/types/room";
 import RoomCard from "@/components/common/RoomCard";
 import { cn } from "@/lib/utils";
+import RoomModal from "@/components/common/RoomModal";
 
 interface RoomCarouselProps {
   rooms: Room[];
@@ -12,6 +13,7 @@ interface RoomCarouselProps {
 export default function RoomCarousel({ rooms }: RoomCarouselProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  const [selected, setSelected] = useState<Room | null>(null);
 
   // Detecta qué tarjeta está más cerca del inicio del carrusel
   const handleScroll = () => {
@@ -56,7 +58,11 @@ export default function RoomCarousel({ rooms }: RoomCarouselProps) {
       >
         {rooms.map((room) => (
           <li key={room.slug} className="w-[85%] shrink-0 snap-start md:w-auto">
-            <RoomCard room={room} className="h-full" />
+            <RoomCard
+              room={room}
+              className="h-full"
+              onViewMore={() => setSelected(room)}
+            />
           </li>
         ))}
       </ul>
@@ -77,6 +83,7 @@ export default function RoomCarousel({ rooms }: RoomCarouselProps) {
           />
         ))}
       </div>
+      <RoomModal room={selected} onClose={() => setSelected(null)} />
     </>
   );
 }
