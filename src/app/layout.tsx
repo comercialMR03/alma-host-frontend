@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Italiana, Montserrat } from "next/font/google";
 import "./globals.css";
+import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 
 const italiana = Italiana({
   variable: "--font-italiana",
@@ -29,6 +30,7 @@ export default function RootLayout({
         className={`${italiana.variable} ${montserrat.variable} antialiased`}
       >
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );
