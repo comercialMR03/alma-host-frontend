@@ -4,9 +4,16 @@ import { Heading, Text } from "@/components/ui/Typography";
 import { policies } from "@/data/policies";
 
 export const metadata: Metadata = {
-  title: "Políticas | Alma Host",
+  title: "Políticas",
   description:
-    "Políticas de reserva, alojamiento y uso de áreas comunes de Alma Host en Pucallpa.",
+    "Políticas de reserva, cancelación, alojamiento y uso de áreas comunes de Alma Host en Pucallpa.",
+  alternates: { canonical: "/politicas" },
+  openGraph: {
+    title: "Políticas | Alma Host",
+    description:
+      "Políticas de reserva, cancelación, alojamiento y uso de áreas comunes de Alma Host en Pucallpa.",
+    url: "/politicas",
+  },
 };
 
 export default function PoliticasPage() {
