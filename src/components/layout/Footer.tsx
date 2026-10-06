@@ -10,7 +10,6 @@ import { routes } from "@/lib/routes";
 const socials = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
   { href: site.facebook, label: "Facebook", Icon: FaFacebookF },
-  { href: whatsappLink(), label: "WhatsApp", Icon: FaWhatsapp },
 ];
 
 const headingClass = "text-[0.65rem] uppercase tracking-[0.35em] text-line";
