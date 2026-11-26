@@ -53,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${italiana.variable} ${montserrat.variable} antialiased`}
+        className={`${italiana.variable} ${montserrat.variable} font-sans antialiased`}
       >
         <MotionProvider>
           <Navbar />

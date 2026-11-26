@@ -57,7 +57,7 @@ export default function RoomCarousel({ rooms }: RoomCarouselProps) {
         className="relative mt-12 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 scrollbar-none md:mx-auto md:mt-16 md:grid md:max-w-6xl md:grid-cols-2 md:gap-10 md:overflow-visible md:pb-0"
       >
         {rooms.map((room) => (
-          <li key={room.slug} className="w-[85%] shrink-0 snap-start md:w-auto">
+          <li key={room.slug} className="w-[88%] shrink-0 snap-start md:w-auto">
             <RoomCard
               room={room}
               className="h-full"

@@ -43,7 +43,7 @@ export default function RoomCard({
       </button>
 
       {/* Contenido */}
-      <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
+      <div className="flex flex-1 flex-col gap-4 p-5 md:p-8">
         <Heading as="h3" size="md">
           {room.name}
         </Heading>
@@ -53,13 +53,18 @@ export default function RoomCard({
         </p>
 
         {/* Precios + botón */}
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-5">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 md:items-end">
           <RoomPrice
+            compact
             standardPrice={room.standardPrice}
             corporatePrice={room.corporatePrice}
           />
 
-          <Button variant="outline" onClick={onViewMore}>
+          <Button
+            variant="outline"
+            onClick={onViewMore}
+            className="shrink-0 whitespace-nowrap max-md:px-4 max-md:tracking-[0.12em]"
+          >
             Ver más
           </Button>
         </div>

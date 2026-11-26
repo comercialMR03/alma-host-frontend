@@ -42,3 +42,6 @@ next-env.d.ts
 
 # fotos originales (sin optimizar), no se suben
 /_originales/
+
+# archivos de trabajo (informes, bocetos), no se suben
+/Claude outputs/
