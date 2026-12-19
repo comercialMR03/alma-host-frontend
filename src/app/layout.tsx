@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Italiana, Montserrat } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import Navbar from "@/components/layout/Navbar";
@@ -7,14 +8,17 @@ import Footer from "@/components/layout/Footer";
 import MotionProvider from "@/components/common/MotionProvider";
 import { site, siteUrl, isIndexable } from "@/lib/site";
 
-const italiana = Italiana({
-  variable: "--font-italiana",
-  subsets: ["latin"],
-  weight: "400",
+// Fuente oficial de la marca (solo existe en peso Medium) para los títulos
+const mluvka = localFont({
+  src: "../fonts/Mluvka-Medium.otf",
+  variable: "--font-mluvka",
+  weight: "500",
+  display: "swap",
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+// Familia de la que deriva Mluvka: se usa para el texto
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
@@ -53,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${italiana.variable} ${montserrat.variable} font-sans antialiased`}
+        className={`${mluvka.variable} ${jakarta.variable} font-sans antialiased`}
       >
         <MotionProvider>
           <Navbar />

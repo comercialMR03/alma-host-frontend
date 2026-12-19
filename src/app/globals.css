@@ -7,8 +7,8 @@
   --color-cocoa: #462e23; /* texto y botón principal */
   --color-line: #c9b8a3; /* bordes finos */
 
-  --font-display: var(--font-italiana);
-  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-mluvka);
+  --font-sans: var(--font-jakarta);
 }
 
 @theme {
