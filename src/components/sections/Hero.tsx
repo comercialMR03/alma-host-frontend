@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 import heroDesktop from "../../../public/images/hero/hero.webp";
 import heroMobile from "../../../public/images/hero/hero-mobile.webp";
-import LogoMark from "@/components/common/LogoMark";
+import Logo from "@/components/common/Logo";
 import { whatsappLink } from "@/lib/site";
 import Button from "@/components/ui/Button";
 import { sections, sectionHref } from "@/lib/routes";
@@ -42,10 +42,7 @@ export default function Hero() {
       {/* Contenido */}
       <div className="relative z-10 flex w-full flex-col items-center px-6 text-center md:w-auto">
         <div className="flex flex-col items-center motion-safe:animate-fade-up">
-          <LogoMark className="h-24 w-auto md:h-36" />
-          <span className="mt-3 pl-[0.7em] text-[0.65rem] uppercase tracking-[0.7em] md:text-xs">
-            Host
-          </span>
+          <Logo priority className="w-56 md:w-80" />
         </div>
 
         <div className="mt-10 motion-safe:animate-fade-up [animation-delay:150ms] md:mt-14">

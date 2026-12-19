@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useScrolled } from "@/hooks/useScrolled";
 import { whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
+import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
 import Button from "@/components/ui/Button";
 import { routes } from "@/lib/routes";
@@ -54,14 +55,26 @@ export default function Navbar() {
           <Link
             href={routes.home}
             onClick={() => setOpen(false)}
-            className="flex flex-col items-center leading-none"
+            className="relative block w-28"
           >
-            <span className="pl-[0.25em] font-display text-2xl uppercase tracking-[0.25em]">
-              Alma
-            </span>
-            <span className="mt-1 pl-[0.6em] text-[0.55rem] uppercase tracking-[0.6em]">
-              Host
-            </span>
+            <Logo
+              priority
+              variant="cream"
+              sizes="112px"
+              className={cn(
+                "w-full transition-opacity duration-500",
+                solid && "opacity-0",
+              )}
+            />
+            <Logo
+              variant="cocoa"
+              alt=""
+              sizes="112px"
+              className={cn(
+                "absolute inset-0 w-full transition-opacity duration-500",
+                !solid && "opacity-0",
+              )}
+            />
           </Link>
 
           {/* Escritorio */}
