@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
-import Logo from "@/components/common/Logo";
+import LogoMark from "@/components/common/LogoMark";
 import { site, whatsappLink } from "@/lib/site";
 import { navItems } from "@/data/navigation";
 import NavLinks from "@/components/layout/NavLinks";
@@ -26,10 +26,10 @@ export default function Footer() {
           aria-label="Volver al inicio"
           className="flex flex-col items-center"
         >
-          <Logo
-            className="w-44 md:w-56"
-            sizes="(min-width: 768px) 224px, 176px"
-          />
+          <LogoMark className="h-20 w-auto md:h-24" />
+          <span className="mt-3 pl-[0.6em] text-[0.65rem] uppercase tracking-[0.6em]">
+            Host
+          </span>
         </Link>
 
         <p className="mt-8 font-display text-2xl leading-snug md:text-3xl">
