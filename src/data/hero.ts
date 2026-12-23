@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 const lowestPrice = Math.min(...rooms.map((room) => room.standardPrice));
 
 export const hero = {
-  eyebrow: "Hospedaje boutique en Pucallpa",
+  eyebrow: "Hospedaje boutique",
   title: "Descansa, trabaja y explora Pucallpa",
   subtitle: "Habitaciones, suites y departamentos con piscina y rooftop.",
   facts: [

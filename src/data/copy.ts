@@ -53,7 +53,7 @@ export const sectionCopy = {
   areas: {
     title: "Piscina y rooftop",
     description:
-      "Para refrescarte al volver y ver el atardecer sobre Pucallpa.",
+      "Para refrescarte al volver y ver el atardecer sobre la ciudad.",
   },
   pucallpa: {
     title: "Conoce Pucallpa",

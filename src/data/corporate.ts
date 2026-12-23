@@ -3,8 +3,7 @@ import image from "../../public/images/habitaciones/apartamento-familiar/02.webp
 
 export const corporate = {
   title: "Hospeda a tu equipo",
-  description:
-    "Para empresas e instituciones con personal de viaje en Pucallpa.",
+  description: "Para empresas e instituciones con personal de viaje.",
   image,
   imageAlt: `Sala de un departamento de ${site.name} con luz de la tarde`,
   benefits: [
