@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -23,22 +24,15 @@ export default function Navbar() {
 
   useLockBodyScroll(open);
 
-  // Cerrar con la tecla Escape
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useEscapeKey(open, close);
 
   return (
     <>
       {/* Fondo oscuro detrás del menú en celular */}
       <div
         aria-hidden="true"
-        onClick={() => setOpen(false)}
+        onClick={close}
         className={cn(
           "fixed inset-0 z-45 bg-cocoa/60 backdrop-blur-[2px] transition-opacity duration-300 md:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
@@ -51,10 +45,10 @@ export default function Navbar() {
             : "border-cream/15 bg-transparent text-cream"
         }`}
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <nav className="flex items-center justify-between px-4 py-5 md:px-[4.5vw]">
           <Link
             href={routes.home}
-            onClick={() => setOpen(false)}
+            onClick={close}
             className="relative block w-28"
           >
             <Logo
@@ -87,8 +81,8 @@ export default function Navbar() {
           <Button
             href={whatsappLink()}
             external
-            variant={solid ? "primary" : "outline-light"}
-            className="hidden duration-500 md:inline-flex"
+            variant="accent"
+            className="hidden rounded-md md:inline-flex"
           >
             Reservar
           </Button>
@@ -125,14 +119,14 @@ export default function Navbar() {
               items={navItems}
               className="flex flex-col px-6 py-4"
               linkClassName="block py-3 text-sm uppercase tracking-widest"
-              onNavigate={() => setOpen(false)}
+              onNavigate={close}
             />
             <div className="px-6 pb-6">
               <Button
                 href={whatsappLink()}
                 external
                 size="lg"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="w-full tracking-widest"
               >
                 Reservar por WhatsApp
