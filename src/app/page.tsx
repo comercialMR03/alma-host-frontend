@@ -4,7 +4,6 @@ import Intro from "@/components/sections/Intro";
 import Destacados from "@/components/sections/Destacados";
 import Habitaciones from "@/components/sections/Habitaciones";
 import Areas from "@/components/sections/Areas";
-import Pucallpa from "@/components/sections/Pucallpa";
 import Empresas from "@/components/sections/Empresas";
 import Preguntas from "@/components/sections/Preguntas";
 import Ubicacion from "@/components/sections/Ubicacion";
@@ -25,7 +24,6 @@ export default function Home() {
         <Destacados />
         <Habitaciones />
         <Areas />
-        <Pucallpa />
         <Empresas />
       </StayProvider>
       <Preguntas />

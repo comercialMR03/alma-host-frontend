@@ -7,7 +7,6 @@ export const sections = {
   inicio: "inicio",
   habitaciones: "habitaciones",
   areas: "areas",
-  pucallpa: "pucallpa",
   empresas: "empresas",
   preguntas: "preguntas",
   ubicacion: "ubicacion",

@@ -56,15 +56,13 @@ export const sectionCopy = {
     description:
       "Para refrescarte al volver y ver el atardecer sobre la ciudad.",
   },
-  pucallpa: {
-    title: "Conoce Pucallpa",
-    description: `Selva, laguna y arte shipibo, con ${site.name} como punto de partida.`,
-    note: `Distancias en línea recta desde ${site.name}.`,
-  },
   ubicacion: {
-    title: "Cómo llegar",
+    title: "Dónde estamos",
+    subtitle: "Tu punto de partida en Pucallpa",
+    description:
+      "A menos de 1 km de la Plaza de Armas y a unos 5 km de la laguna de Yarinacocha. Desde la laguna salen botes a San Francisco, comunidad shipibo-konibo conocida por su cerámica y sus telas.",
+    note: "Distancias en línea recta.",
     facadeAlt: `Fachada de ${site.name} con su letrero y balcones con plantas`,
-    mapTitle: `Mapa de ubicación de ${site.name} en Pucallpa`,
   },
   preguntas: {
     title: "Preguntas frecuentes",

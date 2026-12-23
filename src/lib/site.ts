@@ -20,8 +20,6 @@ export function mapsSearchUrl(query: string) {
 
 export const mapsUrl = mapsSearchUrl(site.mapsQuery);
 
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
-
 export const siteUrl = "https://almaresidence.pe";
 
 export const isIndexable = process.env.VERCEL_ENV === "production";
