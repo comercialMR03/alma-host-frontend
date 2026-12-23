@@ -1,4 +1,3 @@
-import Image from "next/image";
 import LocationMap from "@/components/common/LocationMap";
 import SectionHeading from "@/components/common/SectionHeading";
 import Button from "@/components/ui/Button";
@@ -7,7 +6,6 @@ import { cta, sectionCopy } from "@/data/copy";
 import { nearby } from "@/data/places";
 import { mapsUrl, site } from "@/lib/site";
 import { sections } from "@/lib/routes";
-import fachada from "../../../public/images/ubicacion/fachada.webp";
 
 const copy = sectionCopy.ubicacion;
 
@@ -26,19 +24,10 @@ export default function Ubicacion() {
           </Heading>
           <Text className="mt-3 max-w-[52ch]">{copy.description}</Text>
 
-          <div className="mt-7 flex items-center gap-5">
-            <Image
-              src={fachada}
-              alt={copy.facadeAlt}
-              placeholder="blur"
-              sizes="112px"
-              className="h-32 w-28 shrink-0 object-cover object-[50%_35%]"
-            />
-            <address className="not-italic">
-              <p className="font-semibold">{site.address}</p>
-              <p>{site.addressNote}</p>
-            </address>
-          </div>
+          <address className="mt-7 not-italic">
+            <p className="font-semibold">{site.address}</p>
+            <p>{site.addressNote}</p>
+          </address>
 
           {/* De más cerca a más lejos */}
           <ol className="mt-9 grid max-w-xl grid-cols-3 text-center">

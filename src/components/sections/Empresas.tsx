@@ -18,7 +18,7 @@ export default function Empresas() {
           fill
           placeholder="blur"
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover object-[50%_40%]"
         />
       </div>
 

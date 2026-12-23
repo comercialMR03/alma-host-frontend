@@ -62,7 +62,6 @@ export const sectionCopy = {
     description:
       "A menos de 1 km de la Plaza de Armas y a unos 5 km de la laguna de Yarinacocha. Desde la laguna salen botes a San Francisco, comunidad shipibo-konibo conocida por su cerámica y sus telas.",
     note: "Distancias en línea recta.",
-    facadeAlt: `Fachada de ${site.name} con su letrero y balcones con plantas`,
   },
   preguntas: {
     title: "Preguntas frecuentes",
