@@ -18,7 +18,7 @@ export default function RoomList({ rooms }: { rooms: Room[] }) {
 
   return (
     <>
-      <ul className="mt-8 grid gap-x-6 gap-y-14 md:mt-12 md:grid-cols-12 md:gap-y-20">
+      <ul className="mt-6 grid gap-x-6 gap-y-14 md:mt-12 md:grid-cols-12 md:gap-y-20">
         {rooms.map((room, index) => (
           <li key={room.slug} className={spans[index % spans.length]}>
             <RoomCard

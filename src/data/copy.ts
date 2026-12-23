@@ -48,7 +48,8 @@ export const sectionCopy = {
   habitaciones: {
     title: "Elige tu habitación",
     description:
-      "Todas con cama King, aire acondicionado, agua caliente y wifi.",
+      "Cuatro opciones, desde una noche de trabajo hasta un viaje en familia.",
+    included: "Todas incluyen",
   },
   areas: {
     title: "Piscina y rooftop",

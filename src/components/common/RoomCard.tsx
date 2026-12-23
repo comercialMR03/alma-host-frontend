@@ -2,9 +2,17 @@ import Image from "next/image";
 import type { Room } from "@/types/room";
 import RoomInquiryButton from "@/components/common/RoomInquiryButton";
 import RoomPrice from "@/components/common/RoomPrice";
+import Button from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Typography";
 import { cn } from "@/lib/utils";
 import { cta } from "@/data/copy";
+
+const specLabels: [keyof Room["specs"], string][] = [
+  ["camas", "Camas"],
+  ["banos", "Baños"],
+  ["cocina", "Cocina"],
+  ["ademas", "Además"],
+];
 
 interface RoomCardProps {
   room: Room;
@@ -24,7 +32,7 @@ export default function RoomCard({
         type="button"
         onClick={onViewMore}
         aria-label={`Ver fotos de ${room.name}`}
-        className="flex h-72 w-full cursor-pointer gap-1.5 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:h-[clamp(22rem,38vw,36rem)]"
+        className="flex h-60 w-full cursor-pointer gap-1.5 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:h-[clamp(22rem,38vw,36rem)]"
       >
         {room.featured.map((image, index) => (
           <span key={image.src} className="relative h-full flex-1">
@@ -40,29 +48,49 @@ export default function RoomCard({
         ))}
       </button>
 
-      <div className="mt-5 flex flex-1 flex-col gap-x-8 gap-y-2 lg:flex-row lg:justify-between">
-        <div>
+      <div className="mt-5 flex flex-1 flex-col gap-4">
+        <div className="flex flex-col gap-x-8 gap-y-1.5 lg:flex-row lg:items-baseline lg:justify-between">
           <Heading as="h3" size="md">
             {room.name}
           </Heading>
-          <p className="mt-1.5 max-w-[42ch] opacity-85">{room.description}</p>
+          <RoomPrice
+            price={room.standardPrice}
+            className="shrink-0 lg:text-right"
+          />
         </div>
-        <RoomPrice
-          price={room.standardPrice}
-          className="shrink-0 lg:mt-1 lg:text-right"
-        />
+
+        <p className="text-lg font-semibold text-balance">{room.description}</p>
+
+        {/* Mismas filas en todas, para comparar de un vistazo */}
+        <dl className="max-w-md">
+          {specLabels.map(([key, label]) => (
+            <div
+              key={key}
+              className="grid grid-cols-[5.5rem_1fr] border-t border-cocoa/20 py-1.5"
+            >
+              <dt className="opacity-75">{label}</dt>
+              <dd>{room.specs[key]}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <RoomInquiryButton roomName={room.name} />
-        <button
-          type="button"
+      <div className="mt-6 flex flex-wrap gap-3">
+        <RoomInquiryButton
+          roomName={room.name}
+          className="px-4 whitespace-nowrap max-sm:grow sm:px-6"
+        />
+        <Button
+          variant="outline"
+          size="compact"
           onClick={onViewMore}
-          aria-label={`${cta.viewDetails} de ${room.name}`}
-          className="min-h-11 cursor-pointer font-semibold underline underline-offset-4 transition-opacity hover:opacity-70"
+          className="px-4 whitespace-nowrap max-sm:grow sm:px-6"
         >
-          {cta.viewDetails}
-        </button>
+          <span>
+            {cta.viewDetails}
+            <span className="sr-only"> de {room.name}</span>
+          </span>
+        </Button>
       </div>
     </article>
   );

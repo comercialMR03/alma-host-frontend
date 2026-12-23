@@ -1,21 +1,41 @@
+import { Check } from "lucide-react";
 import RoomList from "@/components/common/RoomList";
 import SectionHeading from "@/components/common/SectionHeading";
 import { sectionCopy } from "@/data/copy";
-import { rooms } from "@/data/rooms";
+import { includedInAll, rooms } from "@/data/rooms";
 import { sections } from "@/lib/routes";
 
 export default function Habitaciones() {
   return (
     <section
       id={sections.habitaciones}
-      className="page-gutter scroll-mt-20 bg-cream pt-10 pb-14 md:py-24"
+      className="page-gutter scroll-mt-20 bg-cream pt-8 pb-14 md:py-24"
     >
       <SectionHeading
         title={sectionCopy.habitaciones.title}
         description={sectionCopy.habitaciones.description}
         align="center"
-        className="gap-3"
+        className="gap-2 md:gap-3"
       />
+
+      <div className="mx-auto mt-4 max-w-5xl md:mt-10">
+        <h3 className="text-center font-semibold md:text-lg">
+          {sectionCopy.habitaciones.included}
+        </h3>
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[0.9375rem] md:mt-5 md:grid-cols-4 md:gap-x-8 md:gap-y-3 md:text-base">
+          {includedInAll.map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <Check
+                size={18}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="shrink-0 text-brick"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <RoomList rooms={rooms} />
     </section>

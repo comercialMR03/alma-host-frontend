@@ -27,7 +27,7 @@ export const rooms: Room[] = [
   {
     slug: "deluxe",
     name: "Habitación Deluxe",
-    description: "Cama King junto al ventanal, escritorio, minibar y plancha.",
+    description: "Lo esencial para dormir bien y trabajar.",
     featured: [deluxe2],
     standardPrice: 180,
     amenities: [
@@ -45,13 +45,18 @@ export const rooms: Room[] = [
       "Secadora de cabello",
     ],
     tag: "Ideal ejecutivos",
-    highlights: ["Cama King", "Escritorio", "Minibar", "TV", "Plancha"],
+    specs: {
+      camas: "1 King",
+      banos: "1",
+      cocina: "No, solo minibar",
+      ademas: "Escritorio",
+    },
     images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe5],
   },
   {
     slug: "deluxe-premium",
     name: "Habitación Deluxe Premium",
-    description: "Cama King, cocina empotrada con barra y sillón.",
+    description: "Con cocina, para quedarte más días.",
     featured: [deluxePremium2],
     standardPrice: 220,
     amenities: [
@@ -72,7 +77,12 @@ export const rooms: Room[] = [
       "Secadora de cabello",
     ],
     tag: "Con cocina",
-    highlights: ["Cama King", "Cocina empotrada", "Sillón", "Minibar"],
+    specs: {
+      camas: "1 King",
+      banos: "1",
+      cocina: "Sí, con barra",
+      ademas: "Escritorio y sillón",
+    },
     images: [
       deluxePremium1,
       deluxePremium2,
@@ -84,7 +94,7 @@ export const rooms: Room[] = [
   {
     slug: "suite-premium",
     name: "Suite Premium",
-    description: "Cama King, terraza con vista y kitchenette completa.",
+    description: "Con cocina y terraza propia.",
     featured: [suitePremium1, suitePremium3],
     standardPrice: 280,
     amenities: [
@@ -112,20 +122,18 @@ export const rooms: Room[] = [
       "Secadora de cabello",
     ],
     tag: "Con terraza",
-    highlights: [
-      "Cama King",
-      "Kitchenette completa",
-      "Microondas",
-      "Terraza",
-      "Increíble vista",
-    ],
+    specs: {
+      camas: "1 King",
+      banos: "1",
+      cocina: "Sí, kitchenette",
+      ademas: "Terraza con vista",
+    },
     images: [suitePremium1, suitePremium2, suitePremium3, suitePremium4],
   },
   {
     slug: "apartamento-familiar",
     name: "Apartamento Familiar",
-    description:
-      "Dos dormitorios, King y Queen, dos baños, sala comedor y cocina.",
+    description: "Dos dormitorios, sala y cocina, para ir en grupo.",
     featured: [apartamentoFamiliar1],
     standardPrice: 350,
     amenities: [
@@ -152,13 +160,12 @@ export const rooms: Room[] = [
       "Aspiradora",
     ],
     tag: "2 habitaciones",
-    highlights: [
-      "King + Queen",
-      "2 baños",
-      "Sala comedor",
-      "Cocina",
-      "Lava-seca",
-    ],
+    specs: {
+      camas: "1 King y 1 Queen",
+      banos: "2",
+      cocina: "Sí, completa",
+      ademas: "Sala, comedor y lava-seca",
+    },
     images: [
       apartamentoFamiliar1,
       apartamentoFamiliar2,
@@ -167,4 +174,16 @@ export const rooms: Room[] = [
       apartamentoFamiliar5,
     ],
   },
+];
+
+/** Lo que tienen todas: se dice una sola vez, antes de las fichas. */
+export const includedInAll = [
+  "Cama King",
+  "Baño propio",
+  "Aire acondicionado",
+  "Agua caliente",
+  "Wifi y TV",
+  "Clóset",
+  "Plancha y secadora",
+  "Piscina y rooftop",
 ];

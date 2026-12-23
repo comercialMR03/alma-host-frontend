@@ -7,7 +7,8 @@ export interface Room {
   description: string;
   /** Fotos de la tarjeta: una o dos. */
   featured: StaticImageData[];
-  highlights: string[];
+  /** Lo que cambia de una habitación a otra, siempre en el mismo orden. */
+  specs: { camas: string; banos: string; cocina: string; ademas: string };
   standardPrice: number;
   amenities: string[];
   images: StaticImageData[];
