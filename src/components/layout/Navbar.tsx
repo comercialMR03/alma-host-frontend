@@ -75,7 +75,7 @@ export default function Navbar() {
           <NavLinks
             items={navItems}
             className="hidden items-center gap-10 md:flex"
-            linkClassName="text-lg transition-opacity hover:opacity-70"
+            linkClassName="transition-opacity hover:opacity-70"
           />
 
           <Button

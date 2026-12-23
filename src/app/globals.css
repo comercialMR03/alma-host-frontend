@@ -8,8 +8,8 @@
   --color-brick: #97452f; /* botón de reserva */
   --color-line: #c9b8a3; /* bordes finos */
 
-  --font-display: var(--font-mluvka);
-  --font-body: var(--font-newsreader);
+  --font-display: var(--font-jost);
+  --font-body: var(--font-figtree);
 }
 
 @theme {

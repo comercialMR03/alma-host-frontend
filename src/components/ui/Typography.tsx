@@ -7,9 +7,9 @@ type HeadingLevel = "h1" | "h2" | "h3";
 type HeadingSize = "xl" | "lg" | "md";
 
 const headingSizes: Record<HeadingSize, string> = {
-  xl: "text-4xl md:text-6xl",
-  lg: "text-3xl md:text-5xl",
-  md: "text-2xl md:text-3xl",
+  xl: "text-[2rem] font-light uppercase tracking-[0.04em] md:text-[3.25rem]",
+  lg: "text-[1.75rem] font-light uppercase tracking-[0.04em] md:text-[2.625rem]",
+  md: "text-2xl font-normal md:text-[1.75rem]",
 };
 
 interface HeadingProps {
@@ -28,7 +28,7 @@ export function Heading({
   return (
     <Tag
       className={cn(
-        "font-display font-normal leading-tight",
+        "font-display leading-tight",
         headingSizes[size],
         className,
       )}
@@ -58,7 +58,7 @@ export function Eyebrow({ children, className }: EyebrowProps) {
 type TextSize = "md" | "sm";
 
 const textSizes: Record<TextSize, string> = {
-  md: "text-sm leading-7 md:text-base md:leading-8",
+  md: "leading-relaxed",
   sm: "text-xs leading-6 md:text-sm",
 };
 

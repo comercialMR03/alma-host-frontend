@@ -33,7 +33,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.18)_22%,rgb(0_0_0/0.2)_40%,rgb(0_0_0/0.6)_68%,rgb(0_0_0/0.7)_100%)]" />
 
       <div className="relative w-full motion-safe:animate-fade-up">
-        <h1 className="max-w-[19ch] text-balance font-display text-[2.625rem] leading-[1.04] tracking-tight md:text-[clamp(3rem,5.6vw,5.25rem)]">
+        <h1 className="max-w-[22ch] text-balance font-display text-[min(2.125rem,8.5vw)] leading-[1.12] uppercase tracking-[0.04em] md:text-[clamp(2.5rem,4.6vw,4.5rem)]">
           {hero.title}
         </h1>
         <p className="mt-3 mb-5 text-lg md:mt-4 md:mb-8 md:text-xl">

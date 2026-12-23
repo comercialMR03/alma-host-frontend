@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader } from "next/font/google";
-import localFont from "next/font/local";
+import { Figtree, Jost } from "next/font/google";
 import "./globals.css";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import Navbar from "@/components/layout/Navbar";
@@ -8,20 +7,16 @@ import Footer from "@/components/layout/Footer";
 import MotionProvider from "@/components/common/MotionProvider";
 import { site, siteUrl, isIndexable } from "@/lib/site";
 
-// Fuente oficial de la marca (solo existe en peso Medium) para los títulos
-const mluvka = localFont({
-  src: "../fonts/Mluvka-Medium.otf",
-  variable: "--font-mluvka",
-  weight: "500",
-  display: "swap",
+// Títulos: geométrica y fina, como las letras del logo
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
 });
 
-// Serifa para los textos: contrasta con los títulos en Mluvka
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+// Textos, menú y botones
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"], // refuerza las letras cuando el texto es pequeño
 });
 
 const description =
@@ -58,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${mluvka.variable} ${newsreader.variable} font-body antialiased`}
+        className={`${jost.variable} ${figtree.variable} font-body antialiased`}
       >
         <MotionProvider>
           <Navbar />
