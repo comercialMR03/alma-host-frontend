@@ -38,14 +38,20 @@ const drawings: Record<HighlightIconName, ReactNode> = {
       <path d="M105 60c-6-12-5-24 1-34 6 10 6 23 0 34" />
     </>
   ),
-  maleta: (
+  ubicacion: (
     <>
-      <path d="M47 42V31q0-6 6-6h14q6 0 6 6v11" />
-      <path d="M24 48q0-6 6-6h60q6 0 6 6l1 36q0 6-6 6H29q-6 0-6-6Z" />
-      <path d="M36 42h10v48H36ZM74 42h10v48H74Z" fill="currentColor" />
-      <path d="M33 90v5M87 90v5" strokeWidth="5" />
-      <path d="M73 33q14-4 21 3" />
-      <path d="M94 35c10-3 17 2 20 12-10 3-18-1-20-12Zm0 0 14 8" />
+      <path d="M10 92q52-5 104 0" />
+      <path d="M36 90q5-22 0-42M42 90q5-22-1-42" />
+      <path d="M38 47C30 37 20 36 11 43c9 6 19 8 27 4Z" fill="currentColor" />
+      <path d="M39 47c10-9 20-9 28-1-9 6-19 6-28 1Z" fill="currentColor" />
+      <path d="M38 46C29 38 26 28 30 18c9 7 12 17 8 28Z" />
+      <path d="M39 46c-1-12 5-21 15-24 2 11-3 20-15 24Z" />
+      <path d="M38 48c-10 1-16 7-17 16 10 0 16-6 17-16Z" />
+      <path
+        d="M89 84C78 68 72 59 72 49a17 17 0 0 1 34 0c0 10-6 19-17 35Zm0-28a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"
+        fill="currentColor"
+        fillRule="evenodd"
+      />
     </>
   ),
 };

@@ -19,9 +19,9 @@ export const highlights: { title: string; items: Highlight[] } = {
       description: "Wifi de alta velocidad y factura para tu empresa.",
     },
     {
-      icon: "maleta",
-      name: "El tiempo que quieras",
-      description: "Una noche de paso, unos días o una temporada.",
+      icon: "ubicacion",
+      name: "Cerca del centro",
+      description: "A menos de 1 km de la Plaza de Armas y sus restaurantes.",
     },
   ],
 };

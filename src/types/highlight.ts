@@ -1,4 +1,4 @@
-export type HighlightIconName = "cafe" | "piscina" | "laptop" | "maleta";
+export type HighlightIconName = "cafe" | "piscina" | "laptop" | "ubicacion";
 
 export interface Highlight {
   icon: HighlightIconName;
