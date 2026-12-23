@@ -23,7 +23,7 @@ export default function RoomCard({
         type="button"
         onClick={onViewMore}
         aria-label={`Ver fotos de ${room.name}`}
-        className="flex h-72 w-full cursor-pointer gap-1.5 overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:h-[clamp(22rem,38vw,36rem)]"
+        className="flex h-72 w-full cursor-pointer gap-1.5 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:h-[clamp(22rem,38vw,36rem)]"
       >
         {room.featured.map((image, index) => (
           <span key={image.src} className="relative h-full flex-1">

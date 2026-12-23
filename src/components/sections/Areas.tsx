@@ -42,7 +42,7 @@ export default function Areas() {
         {otherAreas.map((area) => (
           <li key={area.slug}>
             <figure>
-              <div className="relative aspect-3/2 overflow-hidden rounded-lg">
+              <div className="relative aspect-3/2 overflow-hidden">
                 <Image
                   src={area.image}
                   alt={area.alt}

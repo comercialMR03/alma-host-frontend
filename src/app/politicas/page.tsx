@@ -36,7 +36,7 @@ export default function PoliticasPage() {
             <a
               key={policy.slug}
               href={`#${policy.slug}`}
-              className="rounded-full border border-line px-4 py-2 text-xs uppercase tracking-[0.15em] transition-colors hover:bg-sand"
+              className="border border-cocoa/30 px-4 py-2 first-letter:uppercase transition-colors hover:bg-sand"
             >
               {policy.title.replace("Política de ", "")}
             </a>

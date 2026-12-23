@@ -45,7 +45,7 @@ export default function BookingBar({ facts }: BookingBarProps) {
         <div
           role="group"
           aria-label="Elige tus fechas"
-          className="absolute bottom-0 left-0 z-20 w-full rounded-lg bg-white p-4 text-cocoa md:bottom-full md:mb-2 md:w-195 md:max-w-full md:px-8 md:py-5"
+          className="absolute bottom-0 left-0 z-20 w-full bg-white p-4 text-cocoa md:bottom-full md:mb-2 md:w-195 md:max-w-full md:px-8 md:py-5"
         >
           <DateRangePicker range={range} onSelect={handleSelect} />
           <div className="mt-2 flex items-center justify-between gap-4 text-sm font-medium">
@@ -65,7 +65,7 @@ export default function BookingBar({ facts }: BookingBarProps) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 rounded-lg bg-white text-cocoa md:grid-cols-4">
+      <div className="grid grid-cols-2 bg-white text-cocoa md:grid-cols-4">
         <DateField
           label="Llegada"
           value={range.checkIn}
@@ -104,7 +104,7 @@ export default function BookingBar({ facts }: BookingBarProps) {
           }
           external
           onClick={complete ? undefined : () => setOpen(true)}
-          className="col-span-2 m-2 rounded-md md:col-span-1"
+          className="col-span-2 m-2 md:col-span-1"
         >
           Consultar disponibilidad
         </Button>
