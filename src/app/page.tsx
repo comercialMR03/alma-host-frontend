@@ -1,6 +1,7 @@
 import { StayProvider } from "@/components/booking/StayProvider";
 import Hero from "@/components/sections/Hero";
 import Intro from "@/components/sections/Intro";
+import Destacados from "@/components/sections/Destacados";
 import Habitaciones from "@/components/sections/Habitaciones";
 import Areas from "@/components/sections/Areas";
 import Pucallpa from "@/components/sections/Pucallpa";
@@ -21,6 +22,7 @@ export default function Home() {
       <StayProvider>
         <Hero />
         <Intro />
+        <Destacados />
         <Habitaciones />
         <Areas />
         <Pucallpa />

@@ -6,7 +6,7 @@ import { intro } from "@/data/intro";
 /** Presentación breve entre la portada y las habitaciones. */
 export default function Intro() {
   return (
-    <section className="page-gutter bg-white py-12 md:py-20">
+    <section className="page-gutter bg-white py-9 md:py-20">
       <Reveal className="flex flex-col items-center text-center">
         {/* La línea mide lo mismo que el título */}
         <div className="flex flex-col">
@@ -15,7 +15,7 @@ export default function Intro() {
           </Heading>
           <GrowingLine from="center" className="mt-3 flex-none md:mt-4" />
         </div>
-        <p className="mt-6 max-w-[50rem] text-pretty leading-relaxed md:mt-9 md:text-lg md:leading-relaxed">
+        <p className="mt-5 max-w-[50rem] text-pretty leading-relaxed md:mt-9 md:text-lg md:leading-relaxed">
           {intro.description}
         </p>
       </Reveal>
