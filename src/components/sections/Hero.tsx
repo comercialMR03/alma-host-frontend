@@ -30,7 +30,7 @@ export default function Hero() {
       </picture>
 
       {/* Oscurece arriba (menú) y abajo (título) para que el texto se lea */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_17_11/0.62)_0%,rgb(30_17_11/0.18)_22%,rgb(30_17_11/0.2)_40%,rgb(30_17_11/0.76)_68%,rgb(30_17_11/0.86)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.62)_0%,rgb(0_0_0/0.18)_22%,rgb(0_0_0/0.2)_40%,rgb(0_0_0/0.6)_68%,rgb(0_0_0/0.7)_100%)]" />
 
       <div className="relative w-full motion-safe:animate-fade-up">
         <h1 className="max-w-[19ch] text-balance font-display text-[2.625rem] leading-[1.04] tracking-tight md:text-[clamp(3rem,5.6vw,5.25rem)]">
