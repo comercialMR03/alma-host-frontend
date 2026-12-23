@@ -1,3 +1,4 @@
+import { StayProvider } from "@/components/booking/StayProvider";
 import Hero from "@/components/sections/Hero";
 import Propuesta from "@/components/sections/Propuesta";
 import Beneficios from "@/components/sections/Beneficios";
@@ -17,10 +18,12 @@ export default function Home() {
           __html: JSON.stringify(hotelJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero />
+      <StayProvider>
+        <Hero />
+        <Habitaciones />
+      </StayProvider>
       <Propuesta />
       <Beneficios />
-      <Habitaciones />
       <Areas />
       <Servicios />
       <Corporativo />

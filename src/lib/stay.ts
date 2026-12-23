@@ -1,5 +1,6 @@
 import type { CompleteRange, DateRange, IsoDate } from "@/types/stay";
 import { formatLongDay, nightsBetween } from "@/lib/dates";
+import { formatPrice } from "@/lib/format";
 
 export const emptyRange: DateRange = { checkIn: null, checkOut: null };
 
@@ -22,16 +23,33 @@ const plural = (count: number, one: string, many: string) =>
 export const guestsLabel = (guests: number) =>
   plural(guests, "persona", "personas");
 
+const nightsLabel = (nights: number) => plural(nights, "noche", "noches");
+
 /** "del 15 de enero al 18 de enero, 3 noches, 2 personas" */
 export function describeStay(range: CompleteRange, guests: number): string {
   const { checkIn, checkOut } = range;
-  const nights = plural(nightsBetween(checkIn, checkOut), "noche", "noches");
+  const nights = nightsLabel(nightsBetween(checkIn, checkOut));
   return `del ${formatLongDay(checkIn)} al ${formatLongDay(checkOut)}, ${nights}, ${guestsLabel(guests)}`;
 }
 
-export function availabilityMessage(
+/** "3 noches: S/ 540" */
+export function stayTotalLabel(
   range: CompleteRange,
-  guests: number,
+  pricePerNight: number,
 ): string {
-  return `Hola, quisiera consultar disponibilidad en Alma Host ${describeStay(range, guests)}.`;
+  const nights = nightsBetween(range.checkIn, range.checkOut);
+  return `${nightsLabel(nights)}: ${formatPrice(nights * pricePerNight)}`;
+}
+
+/** Mensaje de WhatsApp con lo que el huésped haya elegido hasta ahora. */
+export function availabilityMessage(
+  range: DateRange,
+  guests: number,
+  roomName?: string,
+): string {
+  const details = [roomName, isComplete(range) && describeStay(range, guests)]
+    .filter(Boolean)
+    .join(", ");
+  const greeting = "Hola, quisiera consultar disponibilidad en Alma Host";
+  return details ? `${greeting}: ${details}.` : `${greeting}.`;
 }

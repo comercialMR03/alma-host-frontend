@@ -45,7 +45,7 @@ export default function Navbar() {
             : "border-cream/15 bg-transparent text-cream"
         }`}
       >
-        <nav className="flex items-center justify-between px-4 py-5 md:px-[4.5vw]">
+        <nav className="flex items-center justify-between page-gutter py-5">
           <Link
             href={routes.home}
             onClick={close}

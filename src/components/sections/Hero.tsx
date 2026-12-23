@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section
       id={sections.inicio}
-      className="relative flex min-h-svh items-end overflow-hidden bg-cocoa px-4 pt-28 pb-4 text-cream md:px-[4.5vw] md:pb-11"
+      className="relative flex min-h-svh items-end overflow-hidden page-gutter bg-cocoa pt-28 pb-4 text-cream md:pb-11"
     >
       <picture>
         <source media="(min-width: 768px)" srcSet={desktop.props.srcSet} />

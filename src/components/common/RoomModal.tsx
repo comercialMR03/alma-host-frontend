@@ -3,13 +3,12 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import type { Room } from "@/types/room";
-import Button from "@/components/ui/Button";
 import { Eyebrow, Heading } from "@/components/ui/Typography";
 import AmenityList from "@/components/common/AmenityList";
 import RoomGallery from "@/components/common/RoomGallery";
+import RoomInquiryButton from "@/components/common/RoomInquiryButton";
 import RoomPrice from "@/components/common/RoomPrice";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
-import { whatsappLink } from "@/lib/site";
 
 interface RoomModalProps {
   room: Room | null;
@@ -62,19 +61,8 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
             <AmenityList key={room.slug} amenities={room.amenities} />
 
             <div className="mt-auto flex flex-col gap-5 border-t border-line pt-5">
-              <RoomPrice
-                standardPrice={room.standardPrice}
-                corporatePrice={room.corporatePrice}
-              />
-              <Button
-                href={whatsappLink(
-                  `Hola, quisiera consultar disponibilidad para la ${room.name} en Alma Host.`,
-                )}
-                external
-                className="w-full"
-              >
-                Consultar disponibilidad
-              </Button>
+              <RoomPrice price={room.standardPrice} />
+              <RoomInquiryButton roomName={room.name} className="w-full" />
             </div>
           </div>
         </div>

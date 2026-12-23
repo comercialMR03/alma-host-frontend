@@ -5,6 +5,7 @@ import {
   emptyRange,
   isComplete,
   selectDay,
+  stayTotalLabel,
 } from "@/lib/stay";
 
 const arrival = { checkIn: "2027-01-15", checkOut: null };
@@ -50,9 +51,21 @@ describe("mensajes", () => {
     ).toBe("del 15 de enero al 16 de enero, 1 noche, 1 persona");
   });
 
-  it("incluye fechas y huéspedes en el mensaje de WhatsApp", () => {
-    expect(availabilityMessage(complete, 2)).toBe(
-      "Hola, quisiera consultar disponibilidad en Alma Host del 15 de enero al 18 de enero, 3 noches, 2 personas.",
+  it("calcula el total de la estadía", () => {
+    expect(stayTotalLabel(complete, 180)).toMatch(/^3 noches: S\/\s540$/);
+  });
+
+  it("arma el mensaje con lo que se haya elegido", () => {
+    const greeting = "Hola, quisiera consultar disponibilidad en Alma Host";
+    const stay = "del 15 de enero al 18 de enero, 3 noches, 2 personas";
+
+    expect(availabilityMessage(emptyRange, 2)).toBe(`${greeting}.`);
+    expect(availabilityMessage(complete, 2)).toBe(`${greeting}: ${stay}.`);
+    expect(availabilityMessage(emptyRange, 2, "Suite Premium")).toBe(
+      `${greeting}: Suite Premium.`,
+    );
+    expect(availabilityMessage(complete, 2, "Suite Premium")).toBe(
+      `${greeting}: Suite Premium, ${stay}.`,
     );
   });
 });

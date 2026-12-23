@@ -27,6 +27,15 @@
   }
 }
 
+/* Margen lateral común de la página */
+@utility page-gutter {
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 4.5vw;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

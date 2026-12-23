@@ -1,38 +1,28 @@
+"use client";
+
+import { useStay } from "@/components/booking/StayProvider";
 import { formatPrice } from "@/lib/format";
+import { isComplete, stayTotalLabel } from "@/lib/stay";
 import { cn } from "@/lib/utils";
 
 interface RoomPriceProps {
-  standardPrice: number;
-  corporatePrice: number;
-  compact?: boolean;
+  price: number;
+  className?: string;
 }
 
-export default function RoomPrice({
-  standardPrice,
-  corporatePrice,
-  compact = false,
-}: RoomPriceProps) {
+/** Precio por noche y, si ya se eligieron fechas, el total de la estadía. */
+export default function RoomPrice({ price, className }: RoomPriceProps) {
+  const { range } = useStay();
+
   return (
-    <div className="flex flex-col gap-1">
-      <p
-        className={cn(
-          "text-xs uppercase tracking-wider",
-          compact && "max-md:hidden",
-        )}
-      >
-        <span className="sr-only">Tarifa estándar: </span>
-        <s>{formatPrice(standardPrice)}</s>
+    <div className={cn("flex flex-col", className)}>
+      <p>
+        <span className="text-xl font-semibold">{formatPrice(price)}</span> por
+        noche
       </p>
-      <p
-        className={cn(
-          "whitespace-nowrap font-display leading-none",
-          compact ? "text-2xl md:text-4xl" : "text-4xl",
-        )}
-      >
-        <span className="sr-only">Tarifa corporativa: </span>
-        {formatPrice(corporatePrice)}
-        <span className="ml-1 font-sans text-xs"> / noche</span>
-      </p>
+      {isComplete(range) && (
+        <p className="text-sm">{stayTotalLabel(range, price)}</p>
+      )}
     </div>
   );
 }

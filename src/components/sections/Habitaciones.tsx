@@ -1,5 +1,5 @@
+import RoomList from "@/components/common/RoomList";
 import SectionHeading from "@/components/common/SectionHeading";
-import RoomCarousel from "@/components/common/RoomCarousel";
 import { rooms } from "@/data/rooms";
 import { sections } from "@/lib/routes";
 
@@ -7,17 +7,15 @@ export default function Habitaciones() {
   return (
     <section
       id={sections.habitaciones}
-      className="scroll-mt-20 bg-sand py-20 md:py-28"
+      className="page-gutter scroll-mt-20 bg-cream py-14 md:py-24"
     >
       <SectionHeading
-        align="center"
-        eyebrow="Habitaciones"
-        title="Espacios pensados para quedarse"
-        description="Cuatro formatos, todos con cama king, agua caliente y wifi."
-        className="px-6"
+        title="Elige tu habitación"
+        description="Todas con cama King, aire acondicionado, agua caliente y wifi."
+        className="gap-3"
       />
 
-      <RoomCarousel rooms={rooms} />
+      <RoomList rooms={rooms} />
     </section>
   );
 }

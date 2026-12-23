@@ -4,14 +4,13 @@ import { useCallback, useState } from "react";
 import type { IsoDate } from "@/types/stay";
 import DateField from "@/components/booking/DateField";
 import DateRangePicker from "@/components/booking/DateRangePicker";
+import { useStay } from "@/components/booking/StayProvider";
 import { fieldClass, fieldLabelClass } from "@/components/booking/field-styles";
 import Button from "@/components/ui/Button";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { whatsappLink } from "@/lib/site";
 import {
   availabilityMessage,
-  describeStay,
-  emptyRange,
   guestsLabel,
   isComplete,
   selectDay,
@@ -20,13 +19,12 @@ import {
 const guestOptions = [1, 2, 3, 4];
 
 interface BookingBarProps {
-  /** Datos que se muestran mientras no hay fechas elegidas. */
+  /** Datos breves que se muestran bajo la barra. */
   facts: string[];
 }
 
 export default function BookingBar({ facts }: BookingBarProps) {
-  const [range, setRange] = useState(emptyRange);
-  const [guests, setGuests] = useState(2);
+  const { range, setRange, guests, setGuests } = useStay();
   const [open, setOpen] = useState(false);
 
   const close = useCallback(() => setOpen(false), []);
@@ -112,22 +110,9 @@ export default function BookingBar({ facts }: BookingBarProps) {
         </Button>
       </div>
 
-      <div
-        aria-live="polite"
-        className="mt-3.5 text-sm font-medium md:text-base"
-      >
-        {complete ? (
-          <p className="first-letter:uppercase">
-            {describeStay(range, guests)}.
-          </p>
-        ) : (
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <p className="mt-3.5 text-sm font-medium md:text-base">
+        {facts.join(" · ")}
+      </p>
     </div>
   );
 }

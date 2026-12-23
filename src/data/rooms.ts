@@ -27,7 +27,8 @@ export const rooms: Room[] = [
   {
     slug: "deluxe",
     name: "Habitación Deluxe",
-
+    description: "Cama King junto al ventanal, escritorio, minibar y plancha.",
+    featured: [deluxe2],
     standardPrice: 180,
     corporatePrice: 160,
     amenities: [
@@ -51,6 +52,8 @@ export const rooms: Room[] = [
   {
     slug: "deluxe-premium",
     name: "Habitación Deluxe Premium",
+    description: "Cama King, cocina empotrada con barra y sillón.",
+    featured: [deluxePremium2],
     standardPrice: 220,
     corporatePrice: 200,
     amenities: [
@@ -83,6 +86,8 @@ export const rooms: Room[] = [
   {
     slug: "suite-premium",
     name: "Suite Premium",
+    description: "Cama King, terraza con vista y kitchenette completa.",
+    featured: [suitePremium1, suitePremium3],
     standardPrice: 280,
     corporatePrice: 250,
     amenities: [
@@ -122,6 +127,9 @@ export const rooms: Room[] = [
   {
     slug: "apartamento-familiar",
     name: "Apartamento Familiar",
+    description:
+      "Dos dormitorios, King y Queen, dos baños, sala comedor y cocina.",
+    featured: [apartamentoFamiliar1],
     standardPrice: 350,
     corporatePrice: 330,
     amenities: [
