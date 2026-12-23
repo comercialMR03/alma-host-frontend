@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import image from "../../public/images/habitaciones/apartamento-familiar/02.webp";
 
 export const corporate = {
@@ -5,7 +6,7 @@ export const corporate = {
   description:
     "Para empresas e instituciones con personal de viaje en Pucallpa.",
   image,
-  imageAlt: "Sala de un departamento de Alma Host con luz de la tarde",
+  imageAlt: `Sala de un departamento de ${site.name} con luz de la tarde`,
   benefits: [
     {
       name: "Tarifa corporativa",

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { site } from "@/lib/site";
 import {
   availabilityMessage,
   corporateQuoteMessage,
@@ -57,7 +58,7 @@ describe("mensajes", () => {
   });
 
   it("arma el mensaje con lo que se haya elegido", () => {
-    const greeting = "Hola, quisiera consultar disponibilidad en Alma Host";
+    const greeting = `Hola, quisiera consultar disponibilidad en ${site.name}`;
     const stay = "del 15 de enero al 18 de enero, 3 noches, 2 personas";
 
     expect(availabilityMessage(emptyRange, 2)).toBe(`${greeting}.`);

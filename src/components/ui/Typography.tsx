@@ -7,7 +7,7 @@ type HeadingLevel = "h1" | "h2" | "h3";
 type HeadingSize = "xl" | "lg" | "md";
 
 const headingSizes: Record<HeadingSize, string> = {
-  xl: "text-[2rem] font-light uppercase tracking-[0.04em] md:text-[3.25rem]",
+  xl: "text-[1.75rem] font-light uppercase tracking-[0.04em] md:text-[3.25rem]",
   lg: "text-[1.75rem] font-light uppercase tracking-[0.04em] md:text-[2.625rem]",
   md: "text-2xl font-normal md:text-[1.75rem]",
 };

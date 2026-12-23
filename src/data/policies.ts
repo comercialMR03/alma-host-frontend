@@ -141,7 +141,7 @@ export const policies: Policy[] = [
       {
         title: "Seguridad y cumplimiento",
         items: [
-          "Cuida tus pertenencias: Alma Host no se responsabiliza por objetos personales olvidados.",
+          `Cuida tus pertenencias: ${site.name} no se responsabiliza por objetos personales olvidados.`,
           "El incumplimiento de estas políticas puede limitar el acceso a las áreas comunes.",
         ],
       },

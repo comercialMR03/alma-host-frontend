@@ -9,6 +9,7 @@ import RoomGallery from "@/components/common/RoomGallery";
 import RoomInquiryButton from "@/components/common/RoomInquiryButton";
 import RoomPrice from "@/components/common/RoomPrice";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
+import { cta } from "@/data/copy";
 
 interface RoomModalProps {
   room: Room | null;
@@ -43,7 +44,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={cta.close}
             className="absolute right-3 top-3 z-10 cursor-pointer rounded-full bg-cream/90 p-2 transition-colors hover:bg-sand"
           >
             <X className="size-5" />

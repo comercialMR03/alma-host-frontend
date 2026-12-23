@@ -1,4 +1,5 @@
 import { site, siteUrl } from "@/lib/site";
+import { seo } from "@/data/copy";
 import { rooms } from "@/data/rooms";
 
 const prices = rooms.map((room) => room.standardPrice);
@@ -7,8 +8,7 @@ export const hotelJsonLd = {
   "@context": "https://schema.org",
   "@type": "Hotel",
   name: site.name,
-  description:
-    "Suites y departamentos equipados en Pucallpa, Ucayali. Tarifas corporativas, piscina, rooftop y atención personalizada.",
+  description: seo.description,
   url: siteUrl,
   image: `${siteUrl}/opengraph-image.jpg`,
   telephone: site.phoneDisplay,

@@ -1,5 +1,6 @@
 import type { CompleteRange, DateRange, IsoDate } from "@/types/stay";
 import { formatLongDay, nightsBetween } from "@/lib/dates";
+import { messages } from "@/data/messages";
 import { formatPrice } from "@/lib/format";
 
 export const emptyRange: DateRange = { checkIn: null, checkOut: null };
@@ -50,7 +51,7 @@ export function availabilityMessage(
   const details = [roomName, isComplete(range) && describeStay(range, guests)]
     .filter(Boolean)
     .join(", ");
-  const greeting = "Hola, quisiera consultar disponibilidad en Alma Host";
+  const greeting = messages.availability;
   return details ? `${greeting}: ${details}.` : `${greeting}.`;
 }
 
@@ -61,12 +62,9 @@ export function corporateQuoteMessage(
 ): string {
   const stay = isComplete(range) ? describeStay(range, guests) : "";
   return [
-    "Hola, quisiera una cotización de Alma Host para mi empresa.",
+    messages.quote,
     "",
-    "Razón social:",
-    "RUC:",
-    "Responsable y cargo:",
-    "Correo y teléfono:",
-    `Fechas y personas: ${stay}`.trim(),
+    ...messages.quoteFields,
+    `${messages.quoteStay} ${stay}`.trim(),
   ].join("\n");
 }

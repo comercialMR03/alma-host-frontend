@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
 import { Eyebrow, Heading, Text } from "@/components/ui/Typography";
+import { cta, notFoundCopy } from "@/data/copy";
 import { routes, sectionHref, sections } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Página no encontrada",
+  title: notFoundCopy.metaTitle,
 };
 
 export default function NotFound() {
@@ -18,22 +19,18 @@ export default function NotFound() {
           404
         </p>
 
-        <Eyebrow>Página no encontrada</Eyebrow>
+        <Eyebrow>{notFoundCopy.eyebrow}</Eyebrow>
 
         <Heading as="h1" size="lg">
-          Este espacio aún no existe
+          {notFoundCopy.title}
         </Heading>
 
-        <Text>
-          Es posible que el enlace esté mal escrito o que la página se haya
-          movido. Te invitamos a volver al inicio o conocer nuestras
-          habitaciones.
-        </Text>
+        <Text>{notFoundCopy.description}</Text>
 
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <Button href={routes.home}>Volver al inicio</Button>
+          <Button href={routes.home}>{cta.backHome}</Button>
           <Button href={sectionHref(sections.habitaciones)} variant="outline">
-            Ver habitaciones
+            {cta.viewRooms}
           </Button>
         </div>
       </div>

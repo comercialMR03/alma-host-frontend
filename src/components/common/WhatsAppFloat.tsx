@@ -2,7 +2,8 @@
 
 import { FaWhatsapp } from "react-icons/fa6";
 import { useScrolled } from "@/hooks/useScrolled";
-import { whatsappLink } from "@/lib/site";
+import { cta } from "@/data/copy";
+import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export default function WhatsAppFloat() {
@@ -13,7 +14,7 @@ export default function WhatsAppFloat() {
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Reservar por WhatsApp"
+      aria-label={cta.reserveWhatsApp}
       tabIndex={visible ? 0 : -1}
       className={cn(
         "fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brick text-white shadow-lg shadow-black/25 transition-all duration-500 hover:bg-cocoa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:bottom-8 md:right-8 md:h-16 md:w-16",

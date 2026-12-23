@@ -1,6 +1,7 @@
 import Image from "next/image";
 import SectionHeading from "@/components/common/SectionHeading";
 import Button from "@/components/ui/Button";
+import { cta, sectionCopy } from "@/data/copy";
 import { mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
 import { sections } from "@/lib/routes";
 import fachada from "../../../public/images/ubicacion/fachada.webp";
@@ -13,7 +14,7 @@ export default function Ubicacion() {
     >
       <div className="page-gutter flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading
-          title="Cómo llegar"
+          title={sectionCopy.ubicacion.title}
           description={`${site.address}. ${site.addressNote}.`}
           className="gap-3"
         />
@@ -24,7 +25,7 @@ export default function Ubicacion() {
           size="compact"
           className="min-h-12 md:shrink-0"
         >
-          Abrir en Google Maps
+          {cta.openMaps}
         </Button>
       </div>
 
@@ -32,7 +33,7 @@ export default function Ubicacion() {
         <div className="relative aspect-4/5 md:aspect-auto">
           <Image
             src={fachada}
-            alt="Fachada de Alma Host con su letrero y balcones con plantas"
+            alt={sectionCopy.ubicacion.facadeAlt}
             fill
             placeholder="blur"
             sizes="(min-width: 768px) 40vw, 100vw"
@@ -41,7 +42,7 @@ export default function Ubicacion() {
         </div>
         <iframe
           src={mapsEmbedUrl}
-          title="Mapa de ubicación de Alma Host en Pucallpa"
+          title={sectionCopy.ubicacion.mapTitle}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen

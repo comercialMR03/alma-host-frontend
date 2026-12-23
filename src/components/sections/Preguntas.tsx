@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SectionHeading from "@/components/common/SectionHeading";
 import Disclosure from "@/components/ui/Disclosure";
+import { sectionCopy } from "@/data/copy";
 import { faqs } from "@/data/faqs";
 import { routes, sections } from "@/lib/routes";
 
@@ -11,15 +12,15 @@ export default function Preguntas() {
       className="page-gutter grid scroll-mt-20 gap-x-6 gap-y-8 bg-cream py-14 md:grid-cols-[5fr_7fr] md:py-24"
     >
       <SectionHeading
-        title="Preguntas frecuentes"
+        title={sectionCopy.preguntas.title}
         description={
           <>
-            Las condiciones completas están en{" "}
+            {sectionCopy.preguntas.policiesLead}{" "}
             <Link
               href={routes.politicas}
               className="underline underline-offset-4"
             >
-              nuestras políticas
+              {sectionCopy.preguntas.policiesLink}
             </Link>
             .
           </>

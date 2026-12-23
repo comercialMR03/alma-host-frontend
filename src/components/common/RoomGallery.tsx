@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { a11y } from "@/data/copy";
 
 interface RoomGalleryProps {
   images: StaticImageData[];
@@ -40,7 +41,7 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Foto anterior"
+              aria-label={a11y.previousPhoto}
               className={cn(arrow, "left-3")}
             >
               <ChevronLeft className="size-5" />
@@ -48,7 +49,7 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Foto siguiente"
+              aria-label={a11y.nextPhoto}
               className={cn(arrow, "right-3")}
             >
               <ChevronRight className="size-5" />

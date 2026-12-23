@@ -4,6 +4,7 @@ import RoomInquiryButton from "@/components/common/RoomInquiryButton";
 import RoomPrice from "@/components/common/RoomPrice";
 import { Heading } from "@/components/ui/Typography";
 import { cn } from "@/lib/utils";
+import { cta } from "@/data/copy";
 
 interface RoomCardProps {
   room: Room;
@@ -57,10 +58,10 @@ export default function RoomCard({
         <button
           type="button"
           onClick={onViewMore}
-          aria-label={`Ver detalles de ${room.name}`}
+          aria-label={`${cta.viewDetails} de ${room.name}`}
           className="min-h-11 cursor-pointer font-semibold underline underline-offset-4 transition-opacity hover:opacity-70"
         >
-          Ver detalles
+          {cta.viewDetails}
         </button>
       </div>
     </article>

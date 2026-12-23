@@ -5,6 +5,7 @@ import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MotionProvider from "@/components/common/MotionProvider";
+import { seo } from "@/data/copy";
 import { site, siteUrl, isIndexable } from "@/lib/site";
 
 // Títulos: geométrica y fina, como las letras del logo
@@ -19,16 +20,13 @@ const figtree = Figtree({
   subsets: ["latin"],
 });
 
-const description =
-  "Suites y departamentos equipados en Pucallpa, Ucayali. Tarifas corporativas, piscina, rooftop y atención personalizada. Reserva directa por WhatsApp.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Alma Host | Hospedaje premium en Pucallpa",
-    template: "%s | Alma Host",
+    default: seo.title,
+    template: seo.titleTemplate,
   },
-  description,
+  description: seo.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
   robots: isIndexable
@@ -39,8 +37,8 @@ export const metadata: Metadata = {
     locale: "es_PE",
     siteName: site.name,
     url: "/",
-    title: "Alma Host | Hospedaje premium en Pucallpa",
-    description,
+    title: seo.title,
+    description: seo.description,
   },
   twitter: {
     card: "summary_large_image",

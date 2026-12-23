@@ -2,6 +2,7 @@ import Image from "next/image";
 import SectionHeading from "@/components/common/SectionHeading";
 import { Heading } from "@/components/ui/Typography";
 import { mainAreas, otherAreas } from "@/data/areas";
+import { sectionCopy } from "@/data/copy";
 import { sections } from "@/lib/routes";
 
 export default function Areas() {
@@ -11,8 +12,8 @@ export default function Areas() {
       className="scroll-mt-20 bg-cream py-14 md:py-24"
     >
       <SectionHeading
-        title="Piscina y rooftop"
-        description="Para refrescarte al volver y ver el atardecer sobre Pucallpa."
+        title={sectionCopy.areas.title}
+        description={sectionCopy.areas.description}
         align="center"
         className="page-gutter gap-3"
       />

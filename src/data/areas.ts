@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import type { Area } from "@/types/area";
 import piscina from "../../public/images/areas/piscina.webp";
 import rooftop from "../../public/images/areas/rooftop.webp";
@@ -11,14 +12,14 @@ export const mainAreas: Area[] = [
     name: "Piscina",
     description: "Entre palmeras y muros verdes, al lado del hall.",
     image: piscina,
-    alt: "Piscina de Alma Host con una palmera y un muro cubierto de plantas",
+    alt: `Piscina de ${site.name} con una palmera y un muro cubierto de plantas`,
   },
   {
     slug: "rooftop",
     name: "Rooftop",
     description: "En el 5.º piso, bajo una pérgola calada como hojas de palma.",
     image: rooftop,
-    alt: "Rooftop de Alma Host al atardecer, con vista a Pucallpa",
+    alt: `Rooftop de ${site.name} al atardecer, con vista a Pucallpa`,
   },
 ];
 

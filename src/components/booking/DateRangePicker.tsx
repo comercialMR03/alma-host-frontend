@@ -4,6 +4,7 @@ import type { DateRange, IsoDate } from "@/types/stay";
 import MonthGrid from "@/components/booking/MonthGrid";
 import { addMonths, formatMonth, startOfMonth, todayInLima } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { a11y } from "@/data/copy";
 
 const arrowClass =
   "absolute top-0 flex h-11 w-11 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-cocoa disabled:cursor-default disabled:opacity-30";
@@ -28,7 +29,7 @@ export default function DateRangePicker({
     <div className="relative">
       <button
         type="button"
-        aria-label="Mes anterior"
+        aria-label={a11y.previousMonth}
         disabled={month <= today}
         onClick={() => setMonth(addMonths(month, -1))}
         className={cn(arrowClass, "left-0")}
@@ -37,7 +38,7 @@ export default function DateRangePicker({
       </button>
       <button
         type="button"
-        aria-label="Mes siguiente"
+        aria-label={a11y.nextMonth}
         onClick={() => setMonth(addMonths(month, 1))}
         className={cn(arrowClass, "right-0")}
       >

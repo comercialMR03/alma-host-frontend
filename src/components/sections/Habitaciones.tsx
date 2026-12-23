@@ -1,5 +1,6 @@
 import RoomList from "@/components/common/RoomList";
 import SectionHeading from "@/components/common/SectionHeading";
+import { sectionCopy } from "@/data/copy";
 import { rooms } from "@/data/rooms";
 import { sections } from "@/lib/routes";
 
@@ -10,8 +11,8 @@ export default function Habitaciones() {
       className="page-gutter scroll-mt-20 bg-cream py-14 md:py-24"
     >
       <SectionHeading
-        title="Elige tu habitación"
-        description="Todas con cama King, aire acondicionado, agua caliente y wifi."
+        title={sectionCopy.habitaciones.title}
+        description={sectionCopy.habitaciones.description}
         align="center"
         className="gap-3"
       />

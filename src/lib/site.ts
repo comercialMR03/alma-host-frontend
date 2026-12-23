@@ -1,5 +1,7 @@
+const name = "Alma Host";
+
 export const site = {
-  name: "Alma Host",
+  name,
   tagline: "Elegancia que se siente, comodidad que se vive",
   whatsapp: "51943969747",
   phoneDisplay: "+51 943 969 747",
@@ -9,7 +11,7 @@ export const site = {
   addressNote: "Por el nuevo ingreso del hospital",
   checkIn: "2:00 p. m.",
   checkOut: "12:00 p. m.",
-  mapsQuery: "Alma Host, Calle Paita 146, Pucallpa, Perú",
+  mapsQuery: `${name}, Calle Paita 146, Pucallpa, Perú`,
 };
 
 export function mapsSearchUrl(query: string) {
@@ -19,12 +21,6 @@ export function mapsSearchUrl(query: string) {
 export const mapsUrl = mapsSearchUrl(site.mapsQuery);
 
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
-
-export function whatsappLink(
-  message = "Hola, quisiera recibir información sobre las habitaciones y tarifas para realizar una reserva en Alma Host.",
-) {
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-}
 
 export const siteUrl = "https://almaresidence.pe";
 

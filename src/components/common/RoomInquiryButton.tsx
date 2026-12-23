@@ -2,7 +2,8 @@
 
 import { useStay } from "@/components/booking/StayProvider";
 import Button from "@/components/ui/Button";
-import { whatsappLink } from "@/lib/site";
+import { cta } from "@/data/copy";
+import { whatsappLink } from "@/lib/whatsapp";
 import { availabilityMessage } from "@/lib/stay";
 
 interface RoomInquiryButtonProps {
@@ -25,7 +26,7 @@ export default function RoomInquiryButton({
       external
       className={className}
     >
-      Consultar por WhatsApp
+      {cta.inquireWhatsApp}
     </Button>
   );
 }

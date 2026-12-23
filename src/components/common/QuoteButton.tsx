@@ -2,7 +2,8 @@
 
 import { useStay } from "@/components/booking/StayProvider";
 import Button from "@/components/ui/Button";
-import { whatsappLink } from "@/lib/site";
+import { cta } from "@/data/copy";
+import { whatsappLink } from "@/lib/whatsapp";
 import { corporateQuoteMessage } from "@/lib/stay";
 
 /** Abre WhatsApp con el pedido de cotización para empresas. */
@@ -17,7 +18,7 @@ export default function QuoteButton({ className }: { className?: string }) {
       external
       className={className}
     >
-      Pedir cotización
+      {cta.requestQuote}
     </Button>
   );
 }

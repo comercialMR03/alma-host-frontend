@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useScrolled } from "@/hooks/useScrolled";
-import { whatsappLink } from "@/lib/site";
+import { a11y, cta } from "@/data/copy";
+import { whatsappLink } from "@/lib/whatsapp";
 import { navItems } from "@/data/navigation";
 import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
@@ -85,13 +86,13 @@ export default function Navbar() {
             size="compact"
             className="hidden md:inline-flex"
           >
-            Reservar
+            {cta.reserve}
           </Button>
 
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? a11y.closeMenu : a11y.openMenu}
             aria-expanded={open}
             className="flex h-11 w-11 items-center justify-center md:hidden"
           >
@@ -131,7 +132,7 @@ export default function Navbar() {
                 onClick={close}
                 className="min-h-12 w-full"
               >
-                Reservar por WhatsApp
+                {cta.reserveWhatsApp}
               </Button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import logoCream from "../../../public/images/logo/logo-cream.webp";
 import logoCocoa from "../../../public/images/logo/logo-cocoa.webp";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const variants = {
@@ -24,7 +25,7 @@ export default function Logo({
   variant = "cream",
   className,
   sizes = "(min-width: 768px) 320px, 224px",
-  alt = "Alma Host",
+  alt = site.name,
   priority = false,
 }: LogoProps) {
   return (

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 import { Heading } from "@/components/ui/Typography";
+import { cta, sectionCopy } from "@/data/copy";
 import { places } from "@/data/places";
 import { mapsSearchUrl } from "@/lib/site";
 import { sections } from "@/lib/routes";
@@ -12,8 +13,8 @@ export default function Pucallpa() {
       className="page-gutter scroll-mt-20 bg-cocoa py-14 text-cream md:py-24"
     >
       <SectionHeading
-        title="Conoce Pucallpa"
-        description="Selva, laguna y arte shipibo, con Alma Host como punto de partida."
+        title={sectionCopy.pucallpa.title}
+        description={sectionCopy.pucallpa.description}
         className="gap-3"
       />
 
@@ -37,7 +38,7 @@ export default function Pucallpa() {
                 <ArrowUpRight
                   size={20}
                   strokeWidth={1.5}
-                  aria-label="Abrir en Google Maps"
+                  aria-label={cta.openMaps}
                   className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </p>
@@ -46,9 +47,7 @@ export default function Pucallpa() {
         ))}
       </ul>
 
-      <p className="mt-5 text-cream/75">
-        Distancias en línea recta desde Alma Host.
-      </p>
+      <p className="mt-5 text-cream/75">{sectionCopy.pucallpa.note}</p>
     </section>
   );
 }

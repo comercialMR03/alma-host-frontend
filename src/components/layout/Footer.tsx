@@ -4,9 +4,11 @@ import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
 import Button from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Typography";
+import { cta, footerCopy } from "@/data/copy";
 import { navItems } from "@/data/navigation";
 import { routes } from "@/lib/routes";
-import { mapsUrl, site, whatsappLink } from "@/lib/site";
+import { mapsUrl, site } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const socials = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
@@ -23,7 +25,7 @@ export default function Footer() {
     <footer className="page-gutter bg-cocoa pt-14 pb-8 text-cream md:pt-24">
       {/* Última invitación a reservar */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <Heading size="xl">Te esperamos en Pucallpa</Heading>
+        <Heading size="xl">{footerCopy.invitation}</Heading>
         <Button
           href={whatsappLink()}
           external
@@ -31,7 +33,7 @@ export default function Footer() {
           size="compact"
           className="min-h-12 hover:bg-cream hover:text-cocoa md:shrink-0"
         >
-          Reservar por WhatsApp
+          {cta.reserveWhatsApp}
         </Button>
       </div>
 
@@ -39,7 +41,7 @@ export default function Footer() {
         <div className="max-md:col-span-2">
           <Link
             href={routes.home}
-            aria-label="Volver al inicio"
+            aria-label={cta.backHome}
             className="block w-32"
           >
             <Logo variant="cream" alt="" sizes="128px" className="w-full" />
@@ -48,7 +50,7 @@ export default function Footer() {
         </div>
 
         <div className="max-md:order-last max-md:col-span-2">
-          <h3 className={headingClass}>Contacto</h3>
+          <h3 className={headingClass}>{footerCopy.contact}</h3>
           <address className="mt-3 not-italic">
             <a
               href={whatsappLink()}
@@ -71,7 +73,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className={headingClass}>Explora</h3>
+          <h3 className={headingClass}>{footerCopy.explore}</h3>
           <NavLinks
             items={navItems}
             className="mt-3"
@@ -80,7 +82,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className={headingClass}>Síguenos</h3>
+          <h3 className={headingClass}>{footerCopy.follow}</h3>
           <ul className="mt-3">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
@@ -104,7 +106,7 @@ export default function Footer() {
           © {year} {site.name}
         </p>
         <Link href={routes.politicas} className={linkClass}>
-          Políticas
+          {footerCopy.policies}
         </Link>
       </div>
     </footer>
