@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
+  /** "center" pone una línea a cada lado del título, para abrir una sección. */
   align?: "left" | "center";
   className?: string;
 }
@@ -22,12 +23,19 @@ export default function SectionHeading({
     <Reveal
       className={cn(
         "flex flex-col gap-5",
-        align === "center" && "mx-auto max-w-2xl items-center text-center",
+        align === "center" && "items-center text-center",
         className,
       )}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <Heading>{title}</Heading>
+      <Heading
+        className={cn(
+          align === "center" &&
+            "flex w-full items-center justify-center gap-10 md:before:h-px md:before:flex-1 md:before:bg-current/40 md:after:h-px md:after:flex-1 md:after:bg-current/40",
+        )}
+      >
+        {title}
+      </Heading>
       {description && <Text className="max-w-xl">{description}</Text>}
     </Reveal>
   );

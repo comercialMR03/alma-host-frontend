@@ -12,6 +12,7 @@ export default function Habitaciones() {
       <SectionHeading
         title="Elige tu habitación"
         description="Todas con cama King, aire acondicionado, agua caliente y wifi."
+        align="center"
         className="gap-3"
       />
 

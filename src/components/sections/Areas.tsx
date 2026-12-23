@@ -13,6 +13,7 @@ export default function Areas() {
       <SectionHeading
         title="Piscina y rooftop"
         description="Para refrescarte al volver y ver el atardecer sobre Pucallpa."
+        align="center"
         className="page-gutter gap-3"
       />
 
