@@ -53,3 +53,20 @@ export function availabilityMessage(
   const greeting = "Hola, quisiera consultar disponibilidad en Alma Host";
   return details ? `${greeting}: ${details}.` : `${greeting}.`;
 }
+
+/** Pedido de cotización con los datos que se le piden a una empresa. */
+export function corporateQuoteMessage(
+  range: DateRange,
+  guests: number,
+): string {
+  const stay = isComplete(range) ? describeStay(range, guests) : "";
+  return [
+    "Hola, quisiera una cotización de Alma Host para mi empresa.",
+    "",
+    "Razón social:",
+    "RUC:",
+    "Responsable y cargo:",
+    "Correo y teléfono:",
+    `Fechas y personas: ${stay}`.trim(),
+  ].join("\n");
+}

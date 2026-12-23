@@ -5,12 +5,10 @@ export const routes = {
 
 export const sections = {
   inicio: "inicio",
-  propuesta: "propuesta",
-  beneficios: "beneficios",
   habitaciones: "habitaciones",
   areas: "areas",
   servicios: "servicios",
-  corporativo: "corporativo",
+  empresas: "empresas",
   ubicacion: "ubicacion",
 } as const;
 

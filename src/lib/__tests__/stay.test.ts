@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   availabilityMessage,
+  corporateQuoteMessage,
   describeStay,
   emptyRange,
   isComplete,
@@ -66,6 +67,15 @@ describe("mensajes", () => {
     );
     expect(availabilityMessage(complete, 2, "Suite Premium")).toBe(
       `${greeting}: Suite Premium, ${stay}.`,
+    );
+  });
+
+  it("arma el pedido de cotización para empresas", () => {
+    expect(corporateQuoteMessage(emptyRange, 2)).toMatch(
+      /Razón social:\nRUC:\n[\s\S]*Fechas y personas:$/,
+    );
+    expect(corporateQuoteMessage(complete, 2)).toMatch(
+      /Fechas y personas: del 15 de enero al 18 de enero, 3 noches, 2 personas$/,
     );
   });
 });

@@ -13,7 +13,7 @@ interface StayContextValue {
 
 const StayContext = createContext<StayContextValue | null>(null);
 
-/** Comparte las fechas y los huéspedes entre la portada y las habitaciones. */
+/** Comparte las fechas y los huéspedes entre las secciones de la portada. */
 export function StayProvider({ children }: { children: ReactNode }) {
   const [range, setRange] = useState(emptyRange);
   const [guests, setGuests] = useState(2);

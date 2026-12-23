@@ -30,7 +30,6 @@ export const rooms: Room[] = [
     description: "Cama King junto al ventanal, escritorio, minibar y plancha.",
     featured: [deluxe2],
     standardPrice: 180,
-    corporatePrice: 160,
     amenities: [
       "Cama King",
       "Baño",
@@ -55,7 +54,6 @@ export const rooms: Room[] = [
     description: "Cama King, cocina empotrada con barra y sillón.",
     featured: [deluxePremium2],
     standardPrice: 220,
-    corporatePrice: 200,
     amenities: [
       "Cama King",
       "Cocina empotrada",
@@ -89,7 +87,6 @@ export const rooms: Room[] = [
     description: "Cama King, terraza con vista y kitchenette completa.",
     featured: [suitePremium1, suitePremium3],
     standardPrice: 280,
-    corporatePrice: 250,
     amenities: [
       "Cama King",
       "Increíble vista",
@@ -131,7 +128,6 @@ export const rooms: Room[] = [
       "Dos dormitorios, King y Queen, dos baños, sala comedor y cocina.",
     featured: [apartamentoFamiliar1],
     standardPrice: 350,
-    corporatePrice: 330,
     amenities: [
       "Dormitorio con cama King",
       "Dormitorio con cama Queen",

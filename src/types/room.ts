@@ -9,7 +9,6 @@ export interface Room {
   featured: StaticImageData[];
   highlights: string[];
   standardPrice: number;
-  corporatePrice: number;
   amenities: string[];
   images: StaticImageData[];
 }
