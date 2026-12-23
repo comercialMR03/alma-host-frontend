@@ -16,7 +16,7 @@ export default function WhatsAppFloat() {
       aria-label="Reservar por WhatsApp"
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-cocoa text-cream shadow-lg shadow-cocoa/30 transition-all duration-500 hover:bg-taupe focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:bottom-8 md:right-8 md:h-16 md:w-16",
+        "fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brick text-white shadow-lg shadow-black/25 transition-all duration-500 hover:bg-cocoa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:bottom-8 md:right-8 md:h-16 md:w-16",
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0",

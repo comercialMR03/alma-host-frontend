@@ -2,8 +2,9 @@ import { StayProvider } from "@/components/booking/StayProvider";
 import Hero from "@/components/sections/Hero";
 import Habitaciones from "@/components/sections/Habitaciones";
 import Areas from "@/components/sections/Areas";
+import Pucallpa from "@/components/sections/Pucallpa";
 import Empresas from "@/components/sections/Empresas";
-import Servicios from "@/components/sections/Servicios";
+import Preguntas from "@/components/sections/Preguntas";
 import Ubicacion from "@/components/sections/Ubicacion";
 import { hotelJsonLd } from "@/lib/structured-data";
 
@@ -20,9 +21,10 @@ export default function Home() {
         <Hero />
         <Habitaciones />
         <Areas />
+        <Pucallpa />
         <Empresas />
       </StayProvider>
-      <Servicios />
+      <Preguntas />
       <Ubicacion />
     </main>
   );

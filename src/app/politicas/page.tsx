@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/common/SectionHeading";
+import Disclosure from "@/components/ui/Disclosure";
 import { Heading, Text } from "@/components/ui/Typography";
 import { policies } from "@/data/policies";
 
@@ -53,22 +54,10 @@ export default function PoliticasPage() {
               <Heading size="md">{policy.title}</Heading>
               {policy.intro && <Text className="mt-3">{policy.intro}</Text>}
 
-              <div className="mt-6 border-t border-line">
+              <div className="mt-6 border-t border-cocoa/20">
                 {policy.groups.map((group) => (
-                  <details
-                    key={group.title}
-                    className="group border-b border-line"
-                  >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-sm font-medium uppercase tracking-[0.15em] [&::-webkit-details-marker]:hidden">
-                      {group.title}
-                      <span
-                        aria-hidden="true"
-                        className="text-xl font-light leading-none transition-transform duration-300 group-open:rotate-45"
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <ul className="space-y-3 pb-6 text-sm font-light leading-relaxed">
+                  <Disclosure key={group.title} title={group.title}>
+                    <ul className="space-y-3">
                       {group.items.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span aria-hidden="true">—</span>
@@ -76,7 +65,7 @@ export default function PoliticasPage() {
                         </li>
                       ))}
                     </ul>
-                  </details>
+                  </Disclosure>
                 ))}
               </div>
             </section>

@@ -7,8 +7,9 @@ export const sections = {
   inicio: "inicio",
   habitaciones: "habitaciones",
   areas: "areas",
-  servicios: "servicios",
+  pucallpa: "pucallpa",
   empresas: "empresas",
+  preguntas: "preguntas",
   ubicacion: "ubicacion",
 } as const;
 

@@ -118,17 +118,18 @@ export default function Navbar() {
             {/* Celular, dentro del desplegable */}
             <NavLinks
               items={navItems}
-              className="flex flex-col px-6 py-4"
-              linkClassName="block py-3 text-sm uppercase tracking-widest"
+              className="page-gutter flex flex-col py-3"
+              linkClassName="block py-3 font-display text-2xl"
               onNavigate={close}
             />
-            <div className="px-6 pb-6">
+            <div className="page-gutter pb-6">
               <Button
                 href={whatsappLink()}
                 external
-                size="lg"
+                variant="accent"
+                size="compact"
                 onClick={close}
-                className="w-full tracking-widest"
+                className="min-h-12 w-full"
               >
                 Reservar por WhatsApp
               </Button>

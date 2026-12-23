@@ -12,7 +12,11 @@ export const site = {
   mapsQuery: "Alma Host, Calle Paita 146, Pucallpa, Perú",
 };
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
+export function mapsSearchUrl(query: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export const mapsUrl = mapsSearchUrl(site.mapsQuery);
 
 export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 
