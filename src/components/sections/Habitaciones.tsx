@@ -9,7 +9,7 @@ export default function Habitaciones() {
   return (
     <section
       id={sections.habitaciones}
-      className="page-gutter scroll-mt-20 bg-cream pt-8 pb-14 md:py-24"
+      className="page-gutter scroll-mt-20 bg-white pt-8 pb-14 md:py-24"
     >
       <SectionHeading
         title={sectionCopy.habitaciones.title}

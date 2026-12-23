@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[80dvh] items-center justify-center bg-cream px-6 pb-20 pt-32 md:pt-40">
+    <main className="flex min-h-[80dvh] items-center justify-center bg-white px-6 pb-20 pt-32 md:pt-40">
       <div className="mx-auto flex max-w-xl flex-col items-center gap-6 text-center">
         <p
           aria-hidden

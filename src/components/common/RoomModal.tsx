@@ -37,7 +37,7 @@ export default function RoomModal({ room, onClose }: RoomModalProps) {
       // Si el clic cae en el propio <dialog> (el fondo), se cierra
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-label={room?.name}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto bg-cream text-cocoa backdrop:bg-cocoa/60 backdrop:backdrop-blur-[2px]"
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto bg-white text-cocoa backdrop:bg-cocoa/60 backdrop:backdrop-blur-[2px]"
     >
       {room && (
         <div className="relative grid md:grid-cols-[3fr_2fr]">

@@ -3,18 +3,20 @@ import { cn } from "@/lib/utils";
 
 /* ---------- Heading ---------- */
 
-type HeadingLevel = "h1" | "h2" | "h3";
-type HeadingSize = "xl" | "lg" | "md";
+type HeadingTag = "h1" | "h2" | "h3" | "p" | "span";
+type HeadingSize = "xl" | "lg" | "md" | "sm";
 
+/** xl: cierre del pie · lg: secciones · md: subtítulos · sm: listas y preguntas */
 const headingSizes: Record<HeadingSize, string> = {
-  xl: "text-[1.75rem] font-light uppercase tracking-[0.04em] md:text-[3.25rem]",
-  lg: "text-[1.75rem] font-light uppercase tracking-[0.04em] md:text-[2.625rem]",
+  xl: "text-[1.75rem] font-normal uppercase tracking-[0.03em] md:text-[3.25rem]",
+  lg: "text-[1.75rem] font-normal uppercase tracking-[0.03em] md:text-[2.5rem]",
   md: "text-2xl font-normal md:text-[1.75rem]",
+  sm: "text-xl font-normal",
 };
 
 interface HeadingProps {
   children: ReactNode;
-  as?: HeadingLevel;
+  as?: HeadingTag;
   size?: HeadingSize;
   className?: string;
 }
@@ -58,7 +60,7 @@ export function Eyebrow({ children, className }: EyebrowProps) {
 type TextSize = "md" | "sm";
 
 const textSizes: Record<TextSize, string> = {
-  md: "leading-relaxed",
+  md: "font-light leading-normal text-pretty md:text-[1.1rem] md:leading-normal",
   sm: "text-xs leading-6 md:text-sm",
 };
 

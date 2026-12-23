@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { DateRange, IsoDate } from "@/types/stay";
 import MonthGrid from "@/components/booking/MonthGrid";
+import { Heading } from "@/components/ui/Typography";
 import { addMonths, formatMonth, startOfMonth, todayInLima } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { a11y } from "@/data/copy";
@@ -49,9 +50,13 @@ export default function DateRangePicker({
         {months.map((current, index) => (
           // En celular se muestra un solo mes
           <div key={current} className={cn(index > 0 && "hidden md:block")}>
-            <p className="flex h-11 items-center justify-center font-display text-lg">
+            <Heading
+              as="p"
+              size="sm"
+              className="flex h-11 items-center justify-center"
+            >
               {formatMonth(current)}
-            </p>
+            </Heading>
             <MonthGrid
               month={current}
               range={range}

@@ -42,7 +42,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
           solid
-            ? "border-line/60 bg-cream/90 text-cocoa backdrop-blur"
+            ? "border-line/60 bg-white/90 text-cocoa backdrop-blur"
             : "border-cream/15 bg-transparent text-cream"
         }`}
       >
@@ -115,7 +115,7 @@ export default function Navbar() {
         </nav>
 
         {open && (
-          <div className="border-t border-line/60 bg-cream text-cocoa md:hidden">
+          <div className="border-t border-line/60 bg-white text-cocoa md:hidden">
             {/* Celular, dentro del desplegable */}
             <NavLinks
               items={navItems}

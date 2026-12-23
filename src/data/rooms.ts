@@ -48,7 +48,7 @@ export const rooms: Room[] = [
     specs: {
       camas: "1 King",
       banos: "1",
-      cocina: "No, solo minibar",
+      cocina: "Básica: lavadero y minibar",
       ademas: "Escritorio",
     },
     images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe5],

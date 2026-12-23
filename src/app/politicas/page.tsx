@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function PoliticasPage() {
   return (
-    <main className="bg-cream pb-20 pt-32 md:pb-28 md:pt-40">
+    <main className="bg-white pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="mx-auto max-w-3xl px-6">
         <SectionHeading
           eyebrow={site.name}

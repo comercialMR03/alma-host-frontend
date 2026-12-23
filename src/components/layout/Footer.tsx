@@ -15,7 +15,6 @@ const socials = [
   { href: site.facebook, label: "Facebook", Icon: FaFacebookF },
 ];
 
-const headingClass = "font-display text-xl";
 const linkClass = "inline-block py-1.5 transition-opacity hover:opacity-70";
 
 export default function Footer() {
@@ -50,7 +49,9 @@ export default function Footer() {
         </div>
 
         <div className="max-md:order-last max-md:col-span-2">
-          <h3 className={headingClass}>{footerCopy.contact}</h3>
+          <Heading as="h3" size="sm">
+            {footerCopy.contact}
+          </Heading>
           <address className="mt-3 not-italic">
             <a
               href={whatsappLink()}
@@ -73,7 +74,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className={headingClass}>{footerCopy.explore}</h3>
+          <Heading as="h3" size="sm">
+            {footerCopy.explore}
+          </Heading>
           <NavLinks
             items={navItems}
             className="mt-3"
@@ -82,7 +85,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className={headingClass}>{footerCopy.follow}</h3>
+          <Heading as="h3" size="sm">
+            {footerCopy.follow}
+          </Heading>
           <ul className="mt-3">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>

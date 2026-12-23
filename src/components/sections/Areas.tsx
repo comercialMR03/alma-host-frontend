@@ -9,7 +9,7 @@ export default function Areas() {
   return (
     <section
       id={sections.areas}
-      className="scroll-mt-20 bg-cream py-14 md:py-24"
+      className="scroll-mt-20 bg-white py-14 md:py-24"
     >
       <SectionHeading
         title={sectionCopy.areas.title}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import QuoteButton from "@/components/common/QuoteButton";
 import SectionHeading from "@/components/common/SectionHeading";
+import { Heading } from "@/components/ui/Typography";
 import { corporate } from "@/data/corporate";
 import { sections } from "@/lib/routes";
 
@@ -34,7 +35,11 @@ export default function Empresas() {
               key={benefit.name}
               className="grid gap-x-6 gap-y-1 border-b border-cocoa/20 py-5 lg:grid-cols-[2fr_3fr] lg:items-baseline"
             >
-              <dt className="font-display text-xl">{benefit.name}</dt>
+              <dt>
+                <Heading as="span" size="sm">
+                  {benefit.name}
+                </Heading>
+              </dt>
               <dd className="opacity-85">{benefit.description}</dd>
             </div>
           ))}

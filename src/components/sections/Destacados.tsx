@@ -1,7 +1,7 @@
 import HighlightIcon from "@/components/common/HighlightIcon";
 import GrowingLine from "@/components/ui/GrowingLine";
 import Reveal from "@/components/ui/Reveal";
-import { Heading } from "@/components/ui/Typography";
+import { Heading, Text } from "@/components/ui/Typography";
 import { highlights } from "@/data/highlights";
 
 /** Cuatro razones para quedarse, con un dibujo cada una. */
@@ -19,12 +19,12 @@ export default function Destacados() {
         {highlights.items.map((item) => (
           <li key={item.icon} className="flex flex-col items-center">
             <HighlightIcon name={item.icon} className="h-14 md:h-24" />
-            <h3 className="mt-2 font-display text-lg leading-tight md:mt-6 md:text-2xl">
+            <Heading as="h3" size="sm" className="mt-2 md:mt-6">
               {item.name}
-            </h3>
-            <p className="mt-1 max-w-[28ch] text-sm leading-snug text-balance md:mt-2 md:text-lg md:leading-relaxed">
+            </Heading>
+            <Text className="mt-1 max-w-[28ch] text-sm leading-snug text-balance md:mt-2">
               {item.description}
-            </p>
+            </Text>
           </li>
         ))}
       </ul>
