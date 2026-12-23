@@ -18,7 +18,7 @@ export default function AmenityList({
 
   return (
     <div className="flex flex-col gap-3">
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-light">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-base">
         {shown.map((amenity) => (
           <li key={amenity} className="flex items-start gap-2">
             <Check className="mt-0.5 size-4 shrink-0 text-taupe" aria-hidden />

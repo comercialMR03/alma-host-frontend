@@ -4,7 +4,6 @@ import { useStay } from "@/components/booking/StayProvider";
 import Button from "@/components/ui/Button";
 import { whatsappLink } from "@/lib/site";
 import { availabilityMessage } from "@/lib/stay";
-import { cn } from "@/lib/utils";
 
 interface RoomInquiryButtonProps {
   roomName: string;
@@ -21,12 +20,10 @@ export default function RoomInquiryButton({
   return (
     <Button
       variant="accent"
+      size="compact"
       href={whatsappLink(availabilityMessage(range, guests, roomName))}
       external
-      className={cn(
-        "rounded-md px-6 text-sm tracking-normal normal-case",
-        className,
-      )}
+      className={className}
     >
       Consultar por WhatsApp
     </Button>

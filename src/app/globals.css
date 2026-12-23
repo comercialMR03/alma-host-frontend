@@ -9,7 +9,7 @@
   --color-line: #c9b8a3; /* bordes finos */
 
   --font-display: var(--font-mluvka);
-  --font-sans: var(--font-jakarta);
+  --font-body: var(--font-newsreader);
 }
 
 @theme {
@@ -44,6 +44,5 @@
   body {
     background-color: var(--color-cream);
     color: var(--color-cocoa);
-    font-family: var(--font-sans), sans-serif;
   }
 }

@@ -75,14 +75,15 @@ export default function Navbar() {
           <NavLinks
             items={navItems}
             className="hidden items-center gap-10 md:flex"
-            linkClassName="text-xs uppercase tracking-[0.2em] transition-opacity hover:opacity-70"
+            linkClassName="text-lg transition-opacity hover:opacity-70"
           />
 
           <Button
             href={whatsappLink()}
             external
             variant="accent"
-            className="hidden rounded-md md:inline-flex"
+            size="compact"
+            className="hidden md:inline-flex"
           >
             Reservar
           </Button>

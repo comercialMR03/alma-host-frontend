@@ -20,9 +20,7 @@ export default function RoomPrice({ price, className }: RoomPriceProps) {
         <span className="text-xl font-semibold">{formatPrice(price)}</span> por
         noche
       </p>
-      {isComplete(range) && (
-        <p className="text-sm">{stayTotalLabel(range, price)}</p>
-      )}
+      {isComplete(range) && <p>{stayTotalLabel(range, price)}</p>}
     </div>
   );
 }

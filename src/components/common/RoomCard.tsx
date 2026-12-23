@@ -58,7 +58,7 @@ export default function RoomCard({
           type="button"
           onClick={onViewMore}
           aria-label={`Ver detalles de ${room.name}`}
-          className="min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4 transition-opacity hover:opacity-70"
+          className="min-h-11 cursor-pointer font-semibold underline underline-offset-4 transition-opacity hover:opacity-70"
         >
           Ver detalles
         </button>

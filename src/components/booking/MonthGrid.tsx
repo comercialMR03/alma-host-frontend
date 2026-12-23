@@ -30,7 +30,7 @@ export default function MonthGrid({
         <span
           key={index}
           aria-hidden="true"
-          className="pb-1 text-xs opacity-80"
+          className="pb-1 text-sm opacity-80"
         >
           {weekday}
         </span>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
@@ -16,11 +16,12 @@ const mluvka = localFont({
   display: "swap",
 });
 
-// Familia de la que deriva Mluvka: se usa para el texto
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Serifa para los textos: contrasta con los títulos en Mluvka
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["opsz"], // refuerza las letras cuando el texto es pequeño
 });
 
 const description =
@@ -57,7 +58,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${mluvka.variable} ${jakarta.variable} font-sans antialiased`}
+        className={`${mluvka.variable} ${newsreader.variable} font-body antialiased`}
       >
         <MotionProvider>
           <Navbar />

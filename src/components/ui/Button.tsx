@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "light" | "outline-light" | "outline" | "accent";
-type Size = "md" | "lg" | "bar";
+type Size = "md" | "lg" | "compact" | "bar";
 
 const base =
   "inline-flex cursor-pointer items-center justify-center gap-3 rounded-full uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -21,6 +21,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   md: "px-7 py-3 text-xs tracking-[0.2em]",
   lg: "px-10 py-4 text-xs tracking-[0.25em]",
+  compact: "rounded-md px-6 py-2.5 text-base normal-case",
   bar: "min-h-14 rounded-none px-6 text-base normal-case",
 };
 

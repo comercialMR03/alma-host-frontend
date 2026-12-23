@@ -69,7 +69,5 @@ interface TextProps {
 }
 
 export function Text({ children, size = "md", className }: TextProps) {
-  return (
-    <p className={cn("font-light", textSizes[size], className)}>{children}</p>
-  );
+  return <p className={cn(textSizes[size], className)}>{children}</p>;
 }
