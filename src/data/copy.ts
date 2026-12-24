@@ -2,10 +2,10 @@ import { site } from "@/lib/site";
 
 /** Título y descripción del sitio (buscadores y redes). */
 export const seo = {
-  title: `${site.name} | Hospedaje premium en Pucallpa`,
+  title: `${site.name} | Hospedaje boutique en Pucallpa`,
   titleTemplate: `%s | ${site.name}`,
   description:
-    "Suites y departamentos equipados en Pucallpa, Ucayali. Tarifas corporativas, piscina, rooftop y atención personalizada. Reserva directa por WhatsApp.",
+    "Habitaciones, suites y departamentos con piscina y rooftop, a 4 minutos en auto de la Plaza de Armas de Pucallpa.",
 };
 
 /** Textos de botones y enlaces. */

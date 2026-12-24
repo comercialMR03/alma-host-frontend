@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     title: `${copy.title} | ${site.name}`,
     description: copy.metaDescription,
     url: "/politicas",
+    // Este bloque reemplaza al general: sin esta línea se comparte sin imagen
+    images: ["/opengraph-image.jpg"],
   },
 };
 
