@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLocationDot,
+  FaWhatsapp,
+} from "react-icons/fa6";
 import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
 import { Heading } from "@/components/ui/Typography";
@@ -9,12 +15,43 @@ import { routes } from "@/lib/routes";
 import { mapsUrl, site } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
-const socials = [
+interface IconLink {
+  href: string;
+  label: string;
+  Icon: IconType;
+}
+
+const contacts: IconLink[] = [
+  { href: whatsappLink(), label: site.phoneDisplay, Icon: FaWhatsapp },
+  { href: mapsUrl, label: site.address, Icon: FaLocationDot },
+];
+
+const socials: IconLink[] = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
   { href: site.facebook, label: "Facebook", Icon: FaFacebookF },
 ];
 
 const linkClass = "inline-block py-1.5 transition-opacity hover:opacity-70";
+
+function IconLinks({ items }: { items: IconLink[] }) {
+  return (
+    <ul className="mt-3">
+      {items.map(({ href, label, Icon }) => (
+        <li key={label}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex gap-2.5 py-1.5 transition-opacity hover:opacity-70"
+          >
+            <Icon size={16} aria-hidden="true" className="mt-1 shrink-0" />
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -37,24 +74,8 @@ export default function Footer() {
           <Heading as="h3" size="sm">
             {footerCopy.contact}
           </Heading>
-          <address className="mt-3 not-italic">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              {site.phoneDisplay}
-            </a>
-            <br />
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              {site.address}
-            </a>
+          <address className="not-italic">
+            <IconLinks items={contacts} />
           </address>
         </div>
 
@@ -73,21 +94,7 @@ export default function Footer() {
           <Heading as="h3" size="sm">
             {footerCopy.follow}
           </Heading>
-          <ul className="mt-3">
-            {socials.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 py-1.5 transition-opacity hover:opacity-70"
-                >
-                  <Icon size={16} aria-hidden="true" />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <IconLinks items={socials} />
         </div>
       </div>
 

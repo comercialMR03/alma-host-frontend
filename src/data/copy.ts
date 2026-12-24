@@ -60,8 +60,8 @@ export const sectionCopy = {
     title: "Dónde estamos",
     subtitle: "Tu punto de partida en Pucallpa",
     description:
-      "A menos de 1 km de la Plaza de Armas y a unos 5 km de la laguna de Yarinacocha. Desde la laguna salen botes a San Francisco, comunidad shipibo-konibo conocida por su cerámica y sus telas.",
-    note: "Distancias en línea recta.",
+      "A 4 minutos de la Plaza de Armas y a 15 de la laguna de Yarinacocha. Desde la laguna salen botes a San Francisco, comunidad shipibo-konibo conocida por su cerámica y sus telas.",
+    note: "Tiempos aproximados en auto.",
   },
   preguntas: {
     title: "Preguntas frecuentes",

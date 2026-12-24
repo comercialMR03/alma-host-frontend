@@ -30,7 +30,7 @@ export default function Ubicacion() {
           </address>
 
           {/* De más cerca a más lejos */}
-          <ol className="mt-9 grid max-w-xl grid-cols-3 text-center">
+          <ol className="mt-9 grid max-w-xl grid-cols-4 text-center max-md:text-sm">
             {nearby.map((place, index) => (
               <li key={place.name} className="relative">
                 {index > 0 && (
@@ -43,8 +43,8 @@ export default function Ubicacion() {
                   aria-hidden="true"
                   className="relative mx-auto block size-4 rounded-full bg-cocoa"
                 />
-                <p className="mt-3 font-medium">{place.name}</p>
-                <p className="opacity-80">{place.distance}</p>
+                <p className="mt-3 font-semibold">{place.time}</p>
+                <p className="opacity-85">{place.name}</p>
               </li>
             ))}
           </ol>

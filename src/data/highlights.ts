@@ -21,7 +21,8 @@ export const highlights: { title: string; items: Highlight[] } = {
     {
       icon: "ubicacion",
       name: "Cerca del centro",
-      description: "A menos de 1 km de la Plaza de Armas y sus restaurantes.",
+      description:
+        "A 4 minutos en auto de la Plaza de Armas y sus restaurantes.",
     },
   ],
 };
