@@ -18,11 +18,11 @@ export default function Habitaciones() {
         className="gap-2 md:gap-3"
       />
 
-      <div className="mx-auto mt-4 max-w-5xl md:mt-10">
+      <div className="mx-auto mt-4 max-w-4xl md:mt-10">
         <h3 className="text-center font-semibold md:text-lg">
           {sectionCopy.habitaciones.included}
         </h3>
-        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[0.9375rem] md:mt-5 md:grid-cols-4 md:gap-x-8 md:gap-y-3 md:text-base">
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[0.9375rem] md:mt-5 md:grid-cols-[repeat(4,auto)] md:justify-between md:gap-x-8 md:gap-y-3 md:text-base">
           {includedInAll.map((item) => (
             <li key={item} className="flex items-center gap-2">
               <Check

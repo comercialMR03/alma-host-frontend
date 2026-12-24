@@ -9,7 +9,7 @@ export default function Preguntas() {
   return (
     <section
       id={sections.preguntas}
-      className="page-gutter grid scroll-mt-20 gap-x-6 gap-y-8 bg-white py-14 md:grid-cols-[5fr_7fr] md:py-24"
+      className="page-gutter grid scroll-mt-20 gap-x-6 gap-y-8 bg-white pt-4 pb-14 md:grid-cols-[5fr_7fr] md:pt-8 md:pb-24"
     >
       <SectionHeading
         title={sectionCopy.preguntas.title}
