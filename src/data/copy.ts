@@ -77,7 +77,6 @@ export const sectionCopy = {
 };
 
 export const footerCopy = {
-  invitation: "Te esperamos en Pucallpa",
   contact: "Contacto",
   explore: "Explora",
   follow: "Síguenos",

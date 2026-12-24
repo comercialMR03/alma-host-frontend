@@ -4,11 +4,10 @@ import { cn } from "@/lib/utils";
 /* ---------- Heading ---------- */
 
 type HeadingTag = "h1" | "h2" | "h3" | "p" | "span";
-type HeadingSize = "xl" | "lg" | "md" | "sm";
+type HeadingSize = "lg" | "md" | "sm";
 
-/** xl: cierre del pie · lg: secciones · md: subtítulos · sm: listas y preguntas */
+/** lg: secciones · md: subtítulos · sm: listas y preguntas */
 const headingSizes: Record<HeadingSize, string> = {
-  xl: "text-[1.75rem] font-normal uppercase tracking-[0.03em] md:text-[3.25rem]",
   lg: "text-[1.75rem] font-normal uppercase tracking-[0.03em] md:text-[2.5rem]",
   md: "text-2xl font-normal md:text-[1.75rem]",
   sm: "text-xl font-normal",

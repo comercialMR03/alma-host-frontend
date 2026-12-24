@@ -26,8 +26,8 @@ export default function Home() {
         <Areas />
         <Empresas />
       </StayProvider>
-      <Preguntas />
       <Ubicacion />
+      <Preguntas />
     </main>
   );
 }

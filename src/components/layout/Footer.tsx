@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
-import Button from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Typography";
 import { cta, footerCopy } from "@/data/copy";
 import { navItems } from "@/data/navigation";
@@ -21,29 +20,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="page-gutter bg-cocoa pt-14 pb-8 text-cream md:pt-24">
-      {/* Última invitación a reservar */}
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <Heading size="xl">{footerCopy.invitation}</Heading>
-        <Button
-          href={whatsappLink()}
-          external
-          variant="accent"
-          size="compact"
-          className="min-h-12 hover:bg-cream hover:text-cocoa md:shrink-0"
-        >
-          {cta.reserveWhatsApp}
-        </Button>
-      </div>
-
-      <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-cream/25 pt-10 text-lg md:mt-16 md:grid-cols-4 md:pt-14">
+    <footer className="page-gutter bg-sand pt-14 pb-8">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
         <div className="max-md:col-span-2">
           <Link
             href={routes.home}
             aria-label={cta.backHome}
             className="block w-32"
           >
-            <Logo variant="cream" alt="" sizes="128px" className="w-full" />
+            <Logo variant="cocoa" alt="" sizes="128px" className="w-full" />
           </Link>
           <p className="mt-5 max-w-[22ch] text-balance">{site.tagline}</p>
         </div>
@@ -106,7 +91,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-cream/25 pt-6 text-cream/85">
+      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-cocoa/20 pt-6 text-sm">
         <p>
           © {year} {site.name}
         </p>

@@ -9,7 +9,7 @@ export default function Empresas() {
   return (
     <section
       id={sections.empresas}
-      className="scroll-mt-20 bg-sand md:grid md:grid-cols-2"
+      className="scroll-mt-20 bg-cream md:grid md:grid-cols-2"
     >
       <div className="relative aspect-4/5 md:aspect-auto md:min-h-[48rem]">
         <Image

@@ -13,7 +13,7 @@ export default function Ubicacion() {
   return (
     <section
       id={sections.ubicacion}
-      className="page-gutter scroll-mt-20 bg-sand py-14 md:py-24"
+      className="page-gutter scroll-mt-20 bg-white py-14 md:py-24"
     >
       <SectionHeading title={copy.title} align="center" />
 

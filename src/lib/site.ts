@@ -6,7 +6,7 @@ export const site = {
   whatsapp: "51943969747",
   phoneDisplay: "+51 943 969 747",
   instagram: "https://instagram.com/almahost.pe",
-  facebook: "https://facebook.com/almahost.pe",
+  facebook: "https://www.facebook.com/profile.php?id=61578317134262",
   address: "Calle Paita N° 146, Pucallpa",
   addressNote: "Por el nuevo ingreso del hospital",
   checkIn: "2:00 p. m.",
