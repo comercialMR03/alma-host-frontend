@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { en } from "@/data/en";
+import { es } from "@/data/es";
 import { site } from "@/lib/site";
 import {
   availabilityMessage,
@@ -45,38 +47,46 @@ describe("mensajes", () => {
   });
 
   it("usa singular y plural", () => {
-    expect(describeStay(complete, 2)).toBe(
+    expect(describeStay(es, complete, 2)).toBe(
       "del 15 de enero al 18 de enero, 3 noches, 2 personas",
     );
     expect(
-      describeStay({ checkIn: "2027-01-15", checkOut: "2027-01-16" }, 1),
+      describeStay(es, { checkIn: "2027-01-15", checkOut: "2027-01-16" }, 1),
     ).toBe("del 15 de enero al 16 de enero, 1 noche, 1 persona");
   });
 
   it("calcula el total de la estadía", () => {
-    expect(stayTotalLabel(complete, 180)).toMatch(/^3 noches: S\/\s540$/);
+    expect(stayTotalLabel(es.stayCopy, complete, 180)).toMatch(
+      /^3 noches: S\/\s540$/,
+    );
   });
 
   it("arma el mensaje con lo que se haya elegido", () => {
     const greeting = `Hola, quisiera consultar disponibilidad en ${site.name}`;
     const stay = "del 15 de enero al 18 de enero, 3 noches, 2 personas";
 
-    expect(availabilityMessage(emptyRange, 2)).toBe(`${greeting}.`);
-    expect(availabilityMessage(complete, 2)).toBe(`${greeting}: ${stay}.`);
-    expect(availabilityMessage(emptyRange, 2, "Suite Premium")).toBe(
+    expect(availabilityMessage(es, emptyRange, 2)).toBe(`${greeting}.`);
+    expect(availabilityMessage(es, complete, 2)).toBe(`${greeting}: ${stay}.`);
+    expect(availabilityMessage(es, emptyRange, 2, "Suite Premium")).toBe(
       `${greeting}: Suite Premium.`,
     );
-    expect(availabilityMessage(complete, 2, "Suite Premium")).toBe(
+    expect(availabilityMessage(es, complete, 2, "Suite Premium")).toBe(
       `${greeting}: Suite Premium, ${stay}.`,
     );
   });
 
   it("arma el pedido de cotización para empresas", () => {
-    expect(corporateQuoteMessage(emptyRange, 2)).toMatch(
+    expect(corporateQuoteMessage(es, emptyRange, 2)).toMatch(
       /Razón social:\nRUC:\n[\s\S]*Fechas y personas:$/,
     );
-    expect(corporateQuoteMessage(complete, 2)).toMatch(
+    expect(corporateQuoteMessage(es, complete, 2)).toMatch(
       /Fechas y personas: del 15 de enero al 18 de enero, 3 noches, 2 personas$/,
+    );
+  });
+
+  it("arma los mensajes en inglés", () => {
+    expect(availabilityMessage(en, complete, 1, "Premium Suite")).toBe(
+      `Hello, I would like to check availability at ${site.name}: Premium Suite, from January 15 to January 18, 3 nights, 1 guest.`,
     );
   });
 });

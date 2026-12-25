@@ -1,35 +1,11 @@
+import { roomBase } from "@/data/room-base";
 import type { Room } from "@/types/room";
-
-import deluxe1 from "../../public/images/habitaciones/deluxe/01.webp";
-import deluxe2 from "../../public/images/habitaciones/deluxe/02.webp";
-import deluxe3 from "../../public/images/habitaciones/deluxe/03.webp";
-import deluxe4 from "../../public/images/habitaciones/deluxe/04.webp";
-import deluxe5 from "../../public/images/habitaciones/deluxe/05.webp";
-
-import deluxePremium1 from "../../public/images/habitaciones/deluxe-premium/01.webp";
-import deluxePremium2 from "../../public/images/habitaciones/deluxe-premium/02.webp";
-import deluxePremium3 from "../../public/images/habitaciones/deluxe-premium/03.webp";
-import deluxePremium4 from "../../public/images/habitaciones/deluxe-premium/04.webp";
-import deluxePremium5 from "../../public/images/habitaciones/deluxe-premium/05.webp";
-
-import suitePremium1 from "../../public/images/habitaciones/suite-premium/01.webp";
-import suitePremium2 from "../../public/images/habitaciones/suite-premium/02.webp";
-import suitePremium3 from "../../public/images/habitaciones/suite-premium/03.webp";
-import suitePremium4 from "../../public/images/habitaciones/suite-premium/04.webp";
-
-import apartamentoFamiliar1 from "../../public/images/habitaciones/apartamento-familiar/01.webp";
-import apartamentoFamiliar2 from "../../public/images/habitaciones/apartamento-familiar/02.webp";
-import apartamentoFamiliar3 from "../../public/images/habitaciones/apartamento-familiar/03.webp";
-import apartamentoFamiliar4 from "../../public/images/habitaciones/apartamento-familiar/04.webp";
-import apartamentoFamiliar5 from "../../public/images/habitaciones/apartamento-familiar/05.webp";
 
 export const rooms: Room[] = [
   {
-    slug: "deluxe",
+    ...roomBase.deluxe,
     name: "Habitación Deluxe",
     description: "Lo esencial para dormir bien y trabajar.",
-    featured: [deluxe2],
-    standardPrice: 180,
     amenities: [
       "Cama King",
       "Baño",
@@ -51,14 +27,11 @@ export const rooms: Room[] = [
       cocina: "Básica: lavadero y minibar",
       ademas: "Escritorio",
     },
-    images: [deluxe1, deluxe2, deluxe3, deluxe4, deluxe5],
   },
   {
-    slug: "deluxe-premium",
+    ...roomBase.deluxePremium,
     name: "Habitación Deluxe Premium",
     description: "Con cocina, para quedarte más días.",
-    featured: [deluxePremium2],
-    standardPrice: 220,
     amenities: [
       "Cama King",
       "Cocina empotrada",
@@ -83,20 +56,11 @@ export const rooms: Room[] = [
       cocina: "Sí, con barra",
       ademas: "Escritorio y sillón",
     },
-    images: [
-      deluxePremium1,
-      deluxePremium2,
-      deluxePremium3,
-      deluxePremium4,
-      deluxePremium5,
-    ],
   },
   {
-    slug: "suite-premium",
+    ...roomBase.suitePremium,
     name: "Suite Premium",
     description: "Con cocina y terraza propia.",
-    featured: [suitePremium1, suitePremium3],
-    standardPrice: 280,
     amenities: [
       "Cama King",
       "Increíble vista",
@@ -128,14 +92,11 @@ export const rooms: Room[] = [
       cocina: "Sí, kitchenette",
       ademas: "Terraza con vista",
     },
-    images: [suitePremium1, suitePremium2, suitePremium3, suitePremium4],
   },
   {
-    slug: "apartamento-familiar",
+    ...roomBase.apartamentoFamiliar,
     name: "Apartamento Familiar",
     description: "Dos dormitorios, sala y cocina, para ir en grupo.",
-    featured: [apartamentoFamiliar1],
-    standardPrice: 350,
     amenities: [
       "Dormitorio con cama King",
       "Dormitorio con cama Queen",
@@ -166,13 +127,6 @@ export const rooms: Room[] = [
       cocina: "Sí, completa",
       ademas: "Sala, comedor y lava-seca",
     },
-    images: [
-      apartamentoFamiliar1,
-      apartamentoFamiliar2,
-      apartamentoFamiliar3,
-      apartamentoFamiliar4,
-      apartamentoFamiliar5,
-    ],
   },
 ];
 

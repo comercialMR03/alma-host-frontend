@@ -9,8 +9,8 @@ import {
 import Logo from "@/components/common/Logo";
 import NavLinks from "@/components/layout/NavLinks";
 import { Heading } from "@/components/ui/Typography";
-import { cta, footerCopy } from "@/data/copy";
-import { navItems } from "@/data/navigation";
+import { getDictionary } from "@/data/dictionary";
+import { localizedPath } from "@/lib/i18n";
 import { routes } from "@/lib/routes";
 import { mapsUrl, site } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -20,11 +20,6 @@ interface IconLink {
   label: string;
   Icon: IconType;
 }
-
-const contacts: IconLink[] = [
-  { href: whatsappLink(), label: site.phoneDisplay, Icon: FaWhatsapp },
-  { href: mapsUrl, label: site.address, Icon: FaLocationDot },
-];
 
 const socials: IconLink[] = [
   { href: site.instagram, label: "Instagram", Icon: FaInstagram },
@@ -53,21 +48,31 @@ function IconLinks({ items }: { items: IconLink[] }) {
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const { cta, footerCopy, lang, messages, navItems } = await getDictionary();
   const year = new Date().getFullYear();
+
+  const contacts: IconLink[] = [
+    {
+      href: whatsappLink(messages.general),
+      label: site.phoneDisplay,
+      Icon: FaWhatsapp,
+    },
+    { href: mapsUrl, label: site.address, Icon: FaLocationDot },
+  ];
 
   return (
     <footer className="page-gutter bg-sand pt-14 pb-8">
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
         <div className="max-md:col-span-2">
           <Link
-            href={routes.home}
+            href={localizedPath(lang, routes.home)}
             aria-label={cta.backHome}
             className="block w-32"
           >
             <Logo variant="cocoa" alt="" sizes="128px" className="w-full" />
           </Link>
-          <p className="mt-5 max-w-[22ch] text-balance">{site.tagline}</p>
+          <p className="mt-5 max-w-[22ch] text-balance">{footerCopy.tagline}</p>
         </div>
 
         <div className="max-md:order-last max-md:col-span-2">
@@ -85,6 +90,7 @@ export default function Footer() {
           </Heading>
           <NavLinks
             items={navItems}
+            lang={lang}
             className="mt-3"
             linkClassName={linkClass}
           />
@@ -102,7 +108,10 @@ export default function Footer() {
         <p>
           © {year} {site.name}
         </p>
-        <Link href={routes.politicas} className={linkClass}>
+        <Link
+          href={localizedPath(lang, routes.politicas)}
+          className={linkClass}
+        >
           {footerCopy.policies}
         </Link>
       </div>

@@ -1,22 +1,21 @@
 import type { IsoDate } from "@/types/stay";
+import { locales, type Lang } from "@/lib/i18n";
 
 const DAY_MS = 86_400_000;
-const LOCALE = "es-PE";
 
 // Todo se calcula en UTC para que la zona horaria del visitante no mueva el día
 const toDate = (iso: IsoDate) => new Date(`${iso}T00:00:00Z`);
 const toIso = (date: Date): IsoDate => date.toISOString().slice(0, 10);
 
-const formatter = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(LOCALE, { ...options, timeZone: "UTC" });
-
-const shortDay = formatter({
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-});
-const longDay = formatter({ day: "numeric", month: "long" });
-const monthName = formatter({ month: "long" });
+const format = (
+  iso: IsoDate,
+  lang: Lang,
+  options: Intl.DateTimeFormatOptions,
+) =>
+  new Intl.DateTimeFormat(locales[lang], {
+    ...options,
+    timeZone: "UTC",
+  }).format(toDate(iso));
 
 /** La fecha de hoy en Perú, sin importar dónde esté el visitante. */
 export function todayInLima(now = new Date()): IsoDate {
@@ -54,11 +53,13 @@ export function nightsBetween(from: IsoDate, to: IsoDate): number {
 
 export const dayNumber = (iso: IsoDate) => Number(iso.slice(8));
 
-export const formatShortDay = (iso: IsoDate) => shortDay.format(toDate(iso));
+export const formatShortDay = (iso: IsoDate, lang: Lang) =>
+  format(iso, lang, { weekday: "short", day: "numeric", month: "short" });
 
-export const formatLongDay = (iso: IsoDate) => longDay.format(toDate(iso));
+export const formatLongDay = (iso: IsoDate, lang: Lang) =>
+  format(iso, lang, { day: "numeric", month: "long" });
 
-export function formatMonth(iso: IsoDate): string {
-  const name = monthName.format(toDate(iso));
+export function formatMonth(iso: IsoDate, lang: Lang): string {
+  const name = format(iso, lang, { month: "long" });
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${iso.slice(0, 4)}`;
 }

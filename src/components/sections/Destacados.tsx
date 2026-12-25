@@ -2,10 +2,12 @@ import HighlightIcon from "@/components/common/HighlightIcon";
 import GrowingLine from "@/components/ui/GrowingLine";
 import Reveal from "@/components/ui/Reveal";
 import { Heading, Text } from "@/components/ui/Typography";
-import { highlights } from "@/data/highlights";
+import { getDictionary } from "@/data/dictionary";
 
 /** Cuatro razones para quedarse, con un dibujo cada una. */
-export default function Destacados() {
+export default async function Destacados() {
+  const { highlights } = await getDictionary();
+
   return (
     <section className="page-gutter bg-sand py-8 md:py-20">
       <Reveal className="flex flex-col items-center text-center">

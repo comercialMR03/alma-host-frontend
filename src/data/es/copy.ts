@@ -6,6 +6,9 @@ export const seo = {
   titleTemplate: `%s | ${site.name}`,
   description:
     "Habitaciones, suites y departamentos con piscina y rooftop, a 4 minutos en auto de la Plaza de Armas de Pucallpa.",
+  imageAlt: `Piscina de ${site.name} entre palmeras, junto al logo y el texto "Tu lugar en la selva peruana. Hospedaje boutique en Pucallpa"`,
+  /** Servicios que se declaran a los buscadores. */
+  amenities: ["Piscina", "Rooftop", "Wifi", "Salón VIP"],
 };
 
 /** Textos de botones y enlaces. */
@@ -32,6 +35,7 @@ export const a11y = {
   previousPhoto: "Foto anterior",
   nextPhoto: "Foto siguiente",
   policiesIndex: "Índice de políticas",
+  chooseLanguage: "Idioma",
 };
 
 /** Barra de reservas. */
@@ -39,8 +43,35 @@ export const bookingCopy = {
   checkIn: "Llegada",
   checkOut: "Salida",
   guests: "Huéspedes",
+  chooseDate: "Elige la fecha",
   chooseCheckIn: "Elige la llegada.",
   chooseCheckOut: "Ahora elige la salida.",
+  /** De lunes a domingo. */
+  weekdays: ["L", "M", "M", "J", "V", "S", "D"],
+};
+
+/** Fechas, noches y personas. Lo que va entre llaves se completa solo. */
+export const stayCopy = {
+  dates: "del {from} al {to}",
+  nights: { one: "{n} noche", many: "{n} noches" },
+  guests: { one: "{n} persona", many: "{n} personas" },
+};
+
+/** Tarjeta, detalle y galería de cada habitación. */
+export const roomCopy = {
+  specs: {
+    camas: "Camas",
+    banos: "Baños",
+    cocina: "Cocina",
+    ademas: "Además",
+  },
+  perNight: "por noche",
+  viewPhotos: "Ver fotos de {name}",
+  viewDetailsOf: "de {name}",
+  photoAlt: "{name}, foto {n} de {total}",
+  viewPhoto: "Ver foto {n}",
+  showAll: "Ver las {n} comodidades",
+  showLess: "Ver menos",
 };
 
 /** Títulos y descripciones de cada sección. */
@@ -61,7 +92,9 @@ export const sectionCopy = {
     subtitle: "Tu punto de partida en Pucallpa",
     description:
       "A 4 minutos de la Plaza de Armas y a 15 de la laguna de Yarinacocha. Desde la laguna salen botes a San Francisco, comunidad shipibo-konibo conocida por su cerámica y sus telas.",
+    addressNote: "Por el nuevo ingreso del hospital",
     note: "Tiempos aproximados en auto.",
+    mapCredit: "© colaboradores de OpenStreetMap",
   },
   preguntas: {
     title: "Preguntas frecuentes",
@@ -76,7 +109,18 @@ export const sectionCopy = {
   },
 };
 
+/** Nombres dentro del mapa ilustrado. */
+export const mapCopy = {
+  label: `Mapa ilustrado: ${site.name}, la Plaza de Armas, el Reloj Público, el aeropuerto y la laguna de Yarinacocha`,
+  square: "Plaza de Armas",
+  clock: "Reloj Público",
+  airport: "Aeropuerto",
+  lagoon: "Yarinacocha",
+  boat: "San Francisco, en bote",
+};
+
 export const footerCopy = {
+  tagline: "Elegancia que se siente, comodidad que se vive",
   contact: "Contacto",
   explore: "Explora",
   follow: "Síguenos",

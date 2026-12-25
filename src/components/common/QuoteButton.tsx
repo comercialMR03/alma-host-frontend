@@ -2,23 +2,24 @@
 
 import { useStay } from "@/components/booking/StayProvider";
 import Button from "@/components/ui/Button";
-import { cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 import { whatsappLink } from "@/lib/whatsapp";
 import { corporateQuoteMessage } from "@/lib/stay";
 
 /** Abre WhatsApp con el pedido de cotización para empresas. */
 export default function QuoteButton({ className }: { className?: string }) {
+  const dictionary = useDictionary();
   const { range, guests } = useStay();
 
   return (
     <Button
       variant="accent"
       size="compact"
-      href={whatsappLink(corporateQuoteMessage(range, guests))}
+      href={whatsappLink(corporateQuoteMessage(dictionary, range, guests))}
       external
       className={className}
     >
-      {cta.requestQuote}
+      {dictionary.cta.requestQuote}
     </Button>
   );
 }

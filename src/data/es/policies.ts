@@ -1,10 +1,12 @@
 import type { Policy } from "@/types/policy";
+import { formatTime } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export const policies: Policy[] = [
   {
     slug: "reserva",
     title: "Política de reserva",
+    shortTitle: "Reserva",
     groups: [
       {
         title: "Anticipación de la reserva",
@@ -56,12 +58,13 @@ export const policies: Policy[] = [
   {
     slug: "alojamiento",
     title: "Política de alojamiento",
+    shortTitle: "Alojamiento",
     groups: [
       {
         title: "Horario de ingreso y salida",
         items: [
-          `Check-in: desde las ${site.checkIn}`,
-          `Check-out: hasta las ${site.checkOut}`,
+          `Check-in: desde las ${formatTime(site.checkIn, "es")}`,
+          `Check-out: hasta las ${formatTime(site.checkOut, "es")}`,
           "El ingreso anticipado o la salida tardía están sujetos a disponibilidad y pueden generar cargos adicionales.",
         ],
       },
@@ -70,7 +73,7 @@ export const policies: Policy[] = [
         items: [
           "El número de huéspedes no debe exceder la capacidad máxima indicada en la reserva.",
           "No se permiten visitas adicionales sin autorización previa del anfitrión.",
-          "No se permite organizar fiestas ni eventos.",
+          "Eventos y celebraciones: se realizan solo con coordinación previa. Escríbenos por WhatsApp para consultar fecha, espacio y precio.",
         ],
       },
       {
@@ -110,6 +113,7 @@ export const policies: Policy[] = [
   {
     slug: "areas-comunes",
     title: "Política de áreas comunes",
+    shortTitle: "Áreas comunes",
     intro:
       "Estas normas aplican a la recepción, la sala de trabajo y la terraza. Su propósito es asegurar una estadía cómoda, elegante y respetuosa para todos nuestros huéspedes.",
     groups: [
@@ -136,6 +140,13 @@ export const policies: Policy[] = [
         items: [
           "Uso recreativo y social dentro del horario establecido, de 9:00 a. m. a 11:00 p. m.",
           "Prohibido fumar fuera de las zonas designadas.",
+        ],
+      },
+      {
+        title: "Piscina",
+        items: [
+          `Horario: de ${formatTime(site.pool.open, "es")} a ${formatTime(site.pool.close, "es")}.`,
+          "Uso exclusivo para huéspedes, con coordinación previa.",
         ],
       },
       {

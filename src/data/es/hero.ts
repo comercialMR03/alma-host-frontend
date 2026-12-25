@@ -1,10 +1,7 @@
-import desktop from "../../public/images/hero/hero.webp";
-import mobile from "../../public/images/hero/hero-mobile.webp";
-import { rooms } from "@/data/rooms";
+import { images } from "@/data/images";
+import { lowestPrice } from "@/data/room-base";
 import { formatPrice } from "@/lib/format";
 import { site } from "@/lib/site";
-
-const lowestPrice = Math.min(...rooms.map((room) => room.standardPrice));
 
 export const hero = {
   eyebrow: "Hospedaje boutique",
@@ -16,5 +13,5 @@ export const hero = {
     "Factura para empresas",
   ],
   imageAlt: `${site.name} en Pucallpa`,
-  images: { desktop, mobile },
+  images: images.hero,
 };

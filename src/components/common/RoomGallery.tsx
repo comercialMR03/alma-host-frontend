@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { a11y } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
+import { fill } from "@/lib/i18n";
 
 interface RoomGalleryProps {
   images: StaticImageData[];
@@ -15,6 +16,7 @@ const arrow =
   "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-cream/90 p-2 transition-colors hover:bg-cream";
 
 export default function RoomGallery({ images, name }: RoomGalleryProps) {
+  const { a11y, roomCopy } = useDictionary();
   const [index, setIndex] = useState(0);
   const total = images.length;
   const current = images[index];
@@ -29,7 +31,7 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
       <div className="relative aspect-4/3 overflow-hidden bg-sand">
         <Image
           src={current}
-          alt={`${name}, foto ${index + 1} de ${total}`}
+          alt={fill(roomCopy.photoAlt, { name, n: index + 1, total })}
           fill
           placeholder="blur"
           sizes="(min-width: 768px) 60vw, 100vw"
@@ -68,7 +70,7 @@ export default function RoomGallery({ images, name }: RoomGalleryProps) {
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Ver foto ${i + 1}`}
+                aria-label={fill(roomCopy.viewPhoto, { n: i + 1 })}
                 aria-current={i === index}
                 className={cn(
                   "relative block aspect-4/3 w-full cursor-pointer overflow-hidden transition-opacity",

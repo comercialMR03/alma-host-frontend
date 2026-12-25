@@ -2,14 +2,14 @@ import LocationMap from "@/components/common/LocationMap";
 import SectionHeading from "@/components/common/SectionHeading";
 import Button from "@/components/ui/Button";
 import { Heading, Text } from "@/components/ui/Typography";
-import { cta, sectionCopy } from "@/data/copy";
-import { nearby } from "@/data/places";
+import { getDictionary } from "@/data/dictionary";
 import { mapsUrl, site } from "@/lib/site";
 import { sections } from "@/lib/routes";
 
-const copy = sectionCopy.ubicacion;
+export default async function Ubicacion() {
+  const { cta, nearby, sectionCopy } = await getDictionary();
+  const copy = sectionCopy.ubicacion;
 
-export default function Ubicacion() {
   return (
     <section
       id={sections.ubicacion}
@@ -26,7 +26,7 @@ export default function Ubicacion() {
 
           <address className="mt-7 not-italic">
             <p className="font-semibold">{site.address}</p>
-            <p>{site.addressNote}</p>
+            <p>{copy.addressNote}</p>
           </address>
 
           {/* De más cerca a más lejos */}
@@ -70,7 +70,7 @@ export default function Ubicacion() {
               rel="noopener noreferrer"
               className="underline underline-offset-2"
             >
-              © colaboradores de OpenStreetMap
+              {copy.mapCredit}
             </a>
           </figcaption>
         </figure>

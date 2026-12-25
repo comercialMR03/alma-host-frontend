@@ -2,26 +2,34 @@ import type { Metadata } from "next";
 import SectionHeading from "@/components/common/SectionHeading";
 import Disclosure from "@/components/ui/Disclosure";
 import { Heading, Text } from "@/components/ui/Typography";
-import { a11y, sectionCopy } from "@/data/copy";
-import { policies } from "@/data/policies";
+import { getDictionary } from "@/data/dictionary";
+import { localizedPath } from "@/lib/i18n";
+import { routes } from "@/lib/routes";
+import { alternatesFor } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const copy = sectionCopy.politicas;
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, sectionCopy, seo } = await getDictionary();
+  const copy = sectionCopy.politicas;
 
-export const metadata: Metadata = {
-  title: copy.title,
-  description: copy.metaDescription,
-  alternates: { canonical: "/politicas" },
-  openGraph: {
-    title: `${copy.title} | ${site.name}`,
+  return {
+    title: copy.title,
     description: copy.metaDescription,
-    url: "/politicas",
-    // Este bloque reemplaza al general: sin esta línea se comparte sin imagen
-    images: ["/opengraph-image.jpg"],
-  },
-};
+    alternates: alternatesFor(lang, routes.politicas),
+    openGraph: {
+      title: `${copy.title} | ${site.name}`,
+      description: copy.metaDescription,
+      url: localizedPath(lang, routes.politicas),
+      // Este bloque reemplaza al general: sin esta línea se comparte sin imagen
+      images: [{ url: "/opengraph-image.jpg", alt: seo.imageAlt }],
+    },
+  };
+}
 
-export default function PoliticasPage() {
+export default async function PoliticasPage() {
+  const { a11y, policies, sectionCopy } = await getDictionary();
+  const copy = sectionCopy.politicas;
+
   return (
     <main className="bg-white pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="mx-auto max-w-3xl px-6">
@@ -40,9 +48,9 @@ export default function PoliticasPage() {
             <a
               key={policy.slug}
               href={`#${policy.slug}`}
-              className="border border-cocoa/30 px-4 py-2 first-letter:uppercase transition-colors hover:bg-sand"
+              className="border border-cocoa/30 px-4 py-2 transition-colors hover:bg-sand"
             >
-              {policy.title.replace("Política de ", "")}
+              {policy.shortTitle}
             </a>
           ))}
         </nav>

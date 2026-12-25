@@ -1,10 +1,10 @@
+import { images } from "@/data/images";
 import { site } from "@/lib/site";
-import image from "../../public/images/ubicacion/fachada.webp";
 
 export const corporate = {
   title: "Hospeda a tu equipo",
   description: "Para empresas e instituciones con personal de viaje.",
-  image,
+  image: images.facade,
   imageAlt: `Fachada de ${site.name}, con el letrero, los balcones y palmeras`,
   benefits: [
     {

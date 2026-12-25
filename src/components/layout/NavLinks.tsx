@@ -1,7 +1,10 @@
 import type { NavItem } from "@/types/navigation";
+import type { Lang } from "@/lib/i18n";
+import { sectionHref } from "@/lib/routes";
 
 interface NavLinksProps {
   items: NavItem[];
+  lang: Lang;
   className?: string;
   linkClassName?: string;
   onNavigate?: () => void;
@@ -9,6 +12,7 @@ interface NavLinksProps {
 
 export default function NavLinks({
   items,
+  lang,
   className,
   linkClassName,
   onNavigate,
@@ -16,8 +20,12 @@ export default function NavLinks({
   return (
     <ul className={className}>
       {items.map((item) => (
-        <li key={item.href}>
-          <a href={item.href} onClick={onNavigate} className={linkClassName}>
+        <li key={item.section}>
+          <a
+            href={sectionHref(lang, item.section)}
+            onClick={onNavigate}
+            className={linkClassName}
+          >
             {item.label}
           </a>
         </li>

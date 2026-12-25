@@ -1,11 +1,12 @@
 import { Check } from "lucide-react";
 import RoomList from "@/components/common/RoomList";
 import SectionHeading from "@/components/common/SectionHeading";
-import { sectionCopy } from "@/data/copy";
-import { includedInAll, rooms } from "@/data/rooms";
+import { getDictionary } from "@/data/dictionary";
 import { sections } from "@/lib/routes";
 
-export default function Habitaciones() {
+export default async function Habitaciones() {
+  const { includedInAll, rooms, sectionCopy } = await getDictionary();
+
   return (
     <section
       id={sections.habitaciones}

@@ -2,16 +2,17 @@
 
 import { FaWhatsapp } from "react-icons/fa6";
 import { useScrolled } from "@/hooks/useScrolled";
-import { cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export default function WhatsAppFloat() {
+  const { cta, messages } = useDictionary();
   const visible = useScrolled(600);
 
   return (
     <a
-      href={whatsappLink()}
+      href={whatsappLink(messages.general)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={cta.reserveWhatsApp}

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { useDictionary } from "@/components/common/DictionaryProvider";
+import { fill } from "@/lib/i18n";
 
 interface AmenityListProps {
   amenities: string[];
@@ -12,6 +14,7 @@ export default function AmenityList({
   amenities,
   visible = 8,
 }: AmenityListProps) {
+  const { roomCopy } = useDictionary();
   const [expanded, setExpanded] = useState(false);
   const hasMore = amenities.length > visible;
   const shown = expanded ? amenities : amenities.slice(0, visible);
@@ -34,7 +37,9 @@ export default function AmenityList({
           aria-expanded={expanded}
           className="cursor-pointer self-start text-xs uppercase tracking-[0.2em] underline underline-offset-4 hover:text-taupe"
         >
-          {expanded ? "Ver menos" : `Ver las ${amenities.length} comodidades`}
+          {expanded
+            ? roomCopy.showLess
+            : fill(roomCopy.showAll, { n: amenities.length })}
         </button>
       )}
     </div>

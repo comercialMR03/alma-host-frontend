@@ -1,3 +1,5 @@
+import { localizedPath, type Lang } from "@/lib/i18n";
+
 export const routes = {
   home: "/",
   politicas: "/politicas",
@@ -14,6 +16,6 @@ export const sections = {
 
 export type SectionId = (typeof sections)[keyof typeof sections];
 
-export function sectionHref(id: SectionId) {
-  return `/#${id}` as const;
+export function sectionHref(lang: Lang, id: SectionId) {
+  return `${localizedPath(lang, routes.home)}#${id}`;
 }

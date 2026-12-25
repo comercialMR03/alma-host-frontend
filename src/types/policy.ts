@@ -6,6 +6,8 @@ export interface PolicyGroup {
 export interface Policy {
   slug: string;
   title: string;
+  /** Para el índice de la página. */
+  shortTitle: string;
   intro?: string;
   groups: PolicyGroup[];
 }

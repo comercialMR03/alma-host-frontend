@@ -32,6 +32,7 @@ describe("dates", () => {
   });
 
   it("escribe el mes con mayúscula inicial", () => {
-    expect(formatMonth("2027-01-15")).toBe("Enero 2027");
+    expect(formatMonth("2027-01-15", "es")).toBe("Enero 2027");
+    expect(formatMonth("2027-01-15", "en")).toBe("January 2027");
   });
 });

@@ -8,7 +8,7 @@ import { useStay } from "@/components/booking/StayProvider";
 import { fieldClass, fieldLabelClass } from "@/components/booking/field-styles";
 import Button from "@/components/ui/Button";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
-import { a11y, bookingCopy, cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 import { whatsappLink } from "@/lib/whatsapp";
 import {
   availabilityMessage,
@@ -25,6 +25,8 @@ interface BookingBarProps {
 }
 
 export default function BookingBar({ facts }: BookingBarProps) {
+  const dictionary = useDictionary();
+  const { a11y, bookingCopy, cta, stayCopy } = dictionary;
   const { range, setRange, guests, setGuests } = useStay();
   const [open, setOpen] = useState(false);
 
@@ -90,7 +92,7 @@ export default function BookingBar({ facts }: BookingBarProps) {
           >
             {guestOptions.map((option) => (
               <option key={option} value={option}>
-                {guestsLabel(option)}
+                {guestsLabel(stayCopy, option)}
               </option>
             ))}
           </select>
@@ -100,7 +102,7 @@ export default function BookingBar({ facts }: BookingBarProps) {
           size="bar"
           href={
             complete
-              ? whatsappLink(availabilityMessage(range, guests))
+              ? whatsappLink(availabilityMessage(dictionary, range, guests))
               : undefined
           }
           external

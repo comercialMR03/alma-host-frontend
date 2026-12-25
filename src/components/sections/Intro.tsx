@@ -1,10 +1,12 @@
 import GrowingLine from "@/components/ui/GrowingLine";
 import Reveal from "@/components/ui/Reveal";
 import { Heading, Text } from "@/components/ui/Typography";
-import { intro } from "@/data/intro";
+import { getDictionary } from "@/data/dictionary";
 
 /** Presentación breve entre la portada y las habitaciones. */
-export default function Intro() {
+export default async function Intro() {
+  const { intro } = await getDictionary();
+
   return (
     <section className="page-gutter bg-white py-9 md:pt-[4.25rem] md:pb-[5.5rem]">
       <Reveal className="flex flex-col items-center text-center">

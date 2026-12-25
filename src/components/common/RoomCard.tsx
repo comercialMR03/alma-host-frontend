@@ -5,14 +5,11 @@ import RoomPrice from "@/components/common/RoomPrice";
 import Button from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Typography";
 import { cn } from "@/lib/utils";
-import { cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
+import { fill } from "@/lib/i18n";
 
-const specLabels: [keyof Room["specs"], string][] = [
-  ["camas", "Camas"],
-  ["banos", "Baños"],
-  ["cocina", "Cocina"],
-  ["ademas", "Además"],
-];
+// Siempre en el mismo orden, para comparar
+const specKeys = ["camas", "banos", "cocina", "ademas"] as const;
 
 interface RoomCardProps {
   room: Room;
@@ -25,13 +22,15 @@ export default function RoomCard({
   onViewMore,
   className,
 }: RoomCardProps) {
+  const { cta, roomCopy } = useDictionary();
+
   return (
     <article className={cn("flex flex-col", className)}>
       {/* Las fotos también abren el detalle */}
       <button
         type="button"
         onClick={onViewMore}
-        aria-label={`Ver fotos de ${room.name}`}
+        aria-label={fill(roomCopy.viewPhotos, { name: room.name })}
         className="flex h-60 w-full cursor-pointer gap-1.5 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa md:h-[clamp(22rem,38vw,36rem)]"
       >
         {room.featured.map((image, index) => (
@@ -63,12 +62,12 @@ export default function RoomCard({
 
         {/* Mismas filas en todas, para comparar de un vistazo */}
         <dl className="max-w-md">
-          {specLabels.map(([key, label]) => (
+          {specKeys.map((key) => (
             <div
               key={key}
               className="grid grid-cols-[5.5rem_1fr] border-t border-cocoa/20 py-1.5"
             >
-              <dt className="opacity-75">{label}</dt>
+              <dt className="opacity-75">{roomCopy.specs[key]}</dt>
               <dd>{room.specs[key]}</dd>
             </div>
           ))}
@@ -88,7 +87,10 @@ export default function RoomCard({
         >
           <span>
             {cta.viewDetails}
-            <span className="sr-only"> de {room.name}</span>
+            <span className="sr-only">
+              {" "}
+              {fill(roomCopy.viewDetailsOf, { name: room.name })}
+            </span>
           </span>
         </Button>
       </div>

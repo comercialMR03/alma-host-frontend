@@ -1,11 +1,13 @@
 import Link from "next/link";
 import SectionHeading from "@/components/common/SectionHeading";
 import Disclosure from "@/components/ui/Disclosure";
-import { sectionCopy } from "@/data/copy";
-import { faqs } from "@/data/faqs";
+import { getDictionary } from "@/data/dictionary";
+import { localizedPath } from "@/lib/i18n";
 import { routes, sections } from "@/lib/routes";
 
-export default function Preguntas() {
+export default async function Preguntas() {
+  const { faqs, lang, sectionCopy } = await getDictionary();
+
   return (
     <section
       id={sections.preguntas}
@@ -17,7 +19,7 @@ export default function Preguntas() {
           <>
             {sectionCopy.preguntas.policiesLead}{" "}
             <Link
-              href={routes.politicas}
+              href={localizedPath(lang, routes.politicas)}
               className="underline underline-offset-4"
             >
               {sectionCopy.preguntas.policiesLink}

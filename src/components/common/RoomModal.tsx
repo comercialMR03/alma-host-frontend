@@ -9,7 +9,7 @@ import RoomGallery from "@/components/common/RoomGallery";
 import RoomInquiryButton from "@/components/common/RoomInquiryButton";
 import RoomPrice from "@/components/common/RoomPrice";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
-import { cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 
 interface RoomModalProps {
   room: Room | null;
@@ -17,6 +17,7 @@ interface RoomModalProps {
 }
 
 export default function RoomModal({ room, onClose }: RoomModalProps) {
+  const { cta } = useDictionary();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = room !== null;
 

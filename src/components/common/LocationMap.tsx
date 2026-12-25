@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getDictionary } from "@/data/dictionary";
 import { mainRoads, streets, water } from "@/data/map-shapes";
 import { site } from "@/lib/site";
 
@@ -31,12 +32,14 @@ const labelClass =
   "fill-cocoa stroke-[7px] stroke-[#f3ece1] [paint-order:stroke] text-[34px] md:text-[21px]";
 
 /** Mapa ilustrado: Alma Host y lo que hay cerca, en sus posiciones reales. */
-export default function LocationMap() {
+export default async function LocationMap() {
+  const { mapCopy } = await getDictionary();
+
   return (
     <svg
       viewBox="-570 -450 800 690"
       role="img"
-      aria-label={`Mapa ilustrado: ${site.name}, la Plaza de Armas, el aeropuerto y la laguna de Yarinacocha`}
+      aria-label={mapCopy.label}
       className="block h-auto w-full bg-[#f3ece1] text-cocoa"
     >
       <g className="fill-[#c5d8d6]">
@@ -128,6 +131,18 @@ export default function LocationMap() {
             stroke="none"
           />
         </Mark>
+        {/* Reloj Público, en el malecón. El origen es la base de la torre */}
+        <Mark x={56} y={126}>
+          <path
+            d="M-9 0v-34h18V0ZM-11-34 0-47l11 13Z"
+            fill="currentColor"
+            stroke="#f3ece1"
+            strokeWidth="1.6"
+          />
+          <circle cy="-24" r="5.5" fill="#f3ece1" stroke="none" />
+          <path d="M0-27.5v3.5h2.8" strokeWidth="1.5" />
+          <path d="M-14 0h28" />
+        </Mark>
         {/* Alma Host */}
         <Mark x={0} y={0}>
           <circle r="25" className="fill-brick stroke-white" />
@@ -145,8 +160,16 @@ export default function LocationMap() {
       >
         {site.name}
       </text>
-      <text x="6" y="134" textAnchor="middle" className={labelClass}>
-        Plaza de Armas
+      <text x="-12" y="98" textAnchor="end" className={labelClass}>
+        {mapCopy.square}
+      </text>
+      {/* En celular va debajo de la torre: al lado no entra */}
+      <text
+        x="78"
+        y="116"
+        className={`${labelClass} max-md:translate-x-[34px] max-md:translate-y-[54px] max-md:[text-anchor:middle]`}
+      >
+        {mapCopy.clock}
       </text>
       <text
         x="-438"
@@ -154,13 +177,13 @@ export default function LocationMap() {
         textAnchor="middle"
         className={`${labelClass} max-md:translate-y-6`}
       >
-        Aeropuerto
+        {mapCopy.airport}
       </text>
       <text x="-376" y="-318" className={labelClass}>
-        Yarinacocha
+        {mapCopy.lagoon}
       </text>
       <text x="-490" y="-408" className={labelClass}>
-        San Francisco, en bote
+        {mapCopy.boat}
       </text>
     </svg>
   );

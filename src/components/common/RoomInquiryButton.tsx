@@ -2,7 +2,7 @@
 
 import { useStay } from "@/components/booking/StayProvider";
 import Button from "@/components/ui/Button";
-import { cta } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 import { whatsappLink } from "@/lib/whatsapp";
 import { availabilityMessage } from "@/lib/stay";
 
@@ -16,17 +16,20 @@ export default function RoomInquiryButton({
   roomName,
   className,
 }: RoomInquiryButtonProps) {
+  const dictionary = useDictionary();
   const { range, guests } = useStay();
 
   return (
     <Button
       variant="accent"
       size="compact"
-      href={whatsappLink(availabilityMessage(range, guests, roomName))}
+      href={whatsappLink(
+        availabilityMessage(dictionary, range, guests, roomName),
+      )}
       external
       className={className}
     >
-      {cta.inquireWhatsApp}
+      {dictionary.cta.inquireWhatsApp}
     </Button>
   );
 }

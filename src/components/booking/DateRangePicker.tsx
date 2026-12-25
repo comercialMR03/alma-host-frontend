@@ -5,7 +5,7 @@ import MonthGrid from "@/components/booking/MonthGrid";
 import { Heading } from "@/components/ui/Typography";
 import { addMonths, formatMonth, startOfMonth, todayInLima } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-import { a11y } from "@/data/copy";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 
 const arrowClass =
   "absolute top-0 flex h-11 w-11 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-cocoa disabled:cursor-default disabled:opacity-30";
@@ -19,6 +19,7 @@ export default function DateRangePicker({
   range,
   onSelect,
 }: DateRangePickerProps) {
+  const { a11y, lang } = useDictionary();
   const [today] = useState(() => todayInLima());
   const [month, setMonth] = useState(() =>
     startOfMonth(range.checkIn ?? today),
@@ -55,7 +56,7 @@ export default function DateRangePicker({
               size="sm"
               className="flex h-11 items-center justify-center"
             >
-              {formatMonth(current)}
+              {formatMonth(current, lang)}
             </Heading>
             <MonthGrid
               month={current}

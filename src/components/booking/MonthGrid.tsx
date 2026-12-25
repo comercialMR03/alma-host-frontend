@@ -5,9 +5,8 @@ import {
   formatLongDay,
   leadingBlanks,
 } from "@/lib/dates";
+import { useDictionary } from "@/components/common/DictionaryProvider";
 import { cn } from "@/lib/utils";
-
-const weekdays = ["L", "M", "M", "J", "V", "S", "D"];
 
 interface MonthGridProps {
   month: IsoDate;
@@ -22,11 +21,12 @@ export default function MonthGrid({
   isDisabled,
   onSelect,
 }: MonthGridProps) {
+  const { bookingCopy, lang } = useDictionary();
   const { checkIn, checkOut } = range;
 
   return (
     <div className="grid grid-cols-7 gap-y-0.5 text-center">
-      {weekdays.map((weekday, index) => (
+      {bookingCopy.weekdays.map((weekday, index) => (
         <span
           key={index}
           aria-hidden="true"
@@ -53,7 +53,7 @@ export default function MonthGrid({
             key={day}
             type="button"
             disabled={isDisabled(day)}
-            aria-label={formatLongDay(day)}
+            aria-label={formatLongDay(day, lang)}
             aria-pressed={isEdge || isInside}
             onClick={() => onSelect(day)}
             className={cn(

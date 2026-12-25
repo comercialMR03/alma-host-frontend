@@ -1,10 +1,12 @@
 import { getImageProps } from "next/image";
 import BookingBar from "@/components/booking/BookingBar";
 import { Eyebrow } from "@/components/ui/Typography";
-import { hero } from "@/data/hero";
+import { getDictionary } from "@/data/dictionary";
 import { sections } from "@/lib/routes";
 
-export default function Hero() {
+export default async function Hero() {
+  const { hero } = await getDictionary();
+
   // Opciones que comparten las dos fotos
   const common = {
     alt: hero.imageAlt,

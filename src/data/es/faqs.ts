@@ -1,10 +1,11 @@
 import type { Faq } from "@/types/faq";
+import { formatTime } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export const faqs: Faq[] = [
   {
     question: "¿A qué hora es el ingreso y la salida?",
-    answer: `El ingreso es desde las ${site.checkIn} y la salida, hasta las ${site.checkOut}`,
+    answer: `El ingreso es desde las ${formatTime(site.checkIn, "es")} y la salida, hasta las ${formatTime(site.checkOut, "es")}`,
   },
   {
     question: "¿Puedo entrar antes o salir después?",

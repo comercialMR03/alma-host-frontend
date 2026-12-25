@@ -1,11 +1,12 @@
 import Image from "next/image";
 import SectionHeading from "@/components/common/SectionHeading";
 import { Heading } from "@/components/ui/Typography";
-import { mainAreas, otherAreas } from "@/data/areas";
-import { sectionCopy } from "@/data/copy";
+import { getDictionary } from "@/data/dictionary";
 import { sections } from "@/lib/routes";
 
-export default function Areas() {
+export default async function Areas() {
+  const { mainAreas, otherAreas, sectionCopy } = await getDictionary();
+
   return (
     <section
       id={sections.areas}

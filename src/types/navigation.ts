@@ -1,4 +1,6 @@
+import type { SectionId } from "@/lib/routes";
+
 export interface NavItem {
-  href: `/#${string}`;
+  section: SectionId;
   label: string;
 }

@@ -2,10 +2,12 @@ import Image from "next/image";
 import QuoteButton from "@/components/common/QuoteButton";
 import SectionHeading from "@/components/common/SectionHeading";
 import { Heading } from "@/components/ui/Typography";
-import { corporate } from "@/data/corporate";
+import { getDictionary } from "@/data/dictionary";
 import { sections } from "@/lib/routes";
 
-export default function Empresas() {
+export default async function Empresas() {
+  const { corporate } = await getDictionary();
+
   return (
     <section
       id={sections.empresas}
